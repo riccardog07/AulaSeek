@@ -1,0 +1,1547 @@
+{
+  "canonicalRooms": {
+    "E1": {
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 120,
+      "roomType": "Aula",
+      "aliases": [
+        "E1",
+        "E01",
+        "Aula E1",
+        "E 1"
+      ]
+    },
+    "E2": {
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 120,
+      "roomType": "Aula",
+      "aliases": [
+        "E2",
+        "E02",
+        "Aula E2",
+        "E 2"
+      ]
+    },
+    "E3": {
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 120,
+      "roomType": "Aula",
+      "aliases": [
+        "E3",
+        "E03",
+        "Aula E3"
+      ]
+    },
+    "E4": {
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 120,
+      "roomType": "Aula",
+      "aliases": [
+        "E4",
+        "E04",
+        "Aula E4"
+      ]
+    },
+    "E5": {
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 100,
+      "roomType": "Aula",
+      "aliases": [
+        "E5",
+        "E05",
+        "Aula E5"
+      ]
+    },
+    "E6": {
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 90,
+      "roomType": "Aula",
+      "aliases": [
+        "E6",
+        "E06",
+        "Aula E6"
+      ]
+    },
+    "F1": {
+      "buildingId": "ed1",
+      "floor": "Piano Secondo",
+      "capacity": 100,
+      "roomType": "Aula",
+      "aliases": [
+        "F1",
+        "F01",
+        "Aula F1"
+      ]
+    },
+    "F2": {
+      "buildingId": "ed1",
+      "floor": "Piano Secondo",
+      "capacity": 100,
+      "roomType": "Aula",
+      "aliases": [
+        "F2",
+        "F02",
+        "Aula F2"
+      ]
+    },
+    "F3": {
+      "buildingId": "ed1",
+      "floor": "Piano Secondo",
+      "capacity": 100,
+      "roomType": "Aula",
+      "aliases": [
+        "F3",
+        "F03",
+        "Aula F3"
+      ]
+    },
+    "F4": {
+      "buildingId": "ed1",
+      "floor": "Piano Secondo",
+      "capacity": 100,
+      "roomType": "Aula",
+      "aliases": [
+        "F4",
+        "F04",
+        "Aula F4"
+      ]
+    },
+    "F5": {
+      "buildingId": "ed1",
+      "floor": "Piano Secondo",
+      "capacity": 100,
+      "roomType": "Aula",
+      "aliases": [
+        "F5",
+        "F05",
+        "Aula F5"
+      ]
+    },
+    "F6": {
+      "buildingId": "ed1",
+      "floor": "Piano Secondo",
+      "capacity": 100,
+      "roomType": "Aula",
+      "aliases": [
+        "F6",
+        "F06",
+        "Aula F6"
+      ]
+    },
+    "AULA_ROSSA": {
+      "name": "Aula Rossa (Aula Magna)",
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 700,
+      "roomType": "Aula Magna",
+      "aliases": [
+        "Aula Rossa",
+        "Aula Magna",
+        "Aula Magna Rossa",
+        "Centro Congressi"
+      ]
+    },
+    "AULA_AZZURRA": {
+      "name": "Aula Azzurra",
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 200,
+      "roomType": "Aula Convegni",
+      "aliases": [
+        "Aula Azzurra",
+        "Azzurra"
+      ]
+    },
+    "AULA_LAUREE": {
+      "name": "ALE1/2/3 (Aula Lauree)",
+      "buildingId": "ed1",
+      "floor": "Piano 2",
+      "capacity": 160,
+      "roomType": "Aula Convegni",
+      "aliases": [
+        "Aula delle Lauree",
+        "Lauree",
+        "ALE1",
+        "ALE2",
+        "ALE3",
+        "AL",
+        "AULA LAUREE",
+        "AULA DELLE LAUREE"
+      ]
+    },
+    "BLUE_ROOM": {
+      "name": "Blue Room",
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "Blue Room",
+        "Aula Blu",
+        "BLU"
+      ]
+    },
+    "GREEN_ROOM": {
+      "name": "Green Room",
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "Green Room",
+        "Aula Verde"
+      ]
+    },
+    "AULA_MASTER": {
+      "name": "Aula MASTER",
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 35,
+      "roomType": "Aula",
+      "aliases": [
+        "Aula MASTER",
+        "MASTER"
+      ]
+    },
+    "AULA_MEF": {
+      "name": "Aula MEF",
+      "buildingId": "ed1",
+      "floor": "Piano Primo",
+      "capacity": 40,
+      "roomType": "Aula",
+      "aliases": [
+        "Aula MEF",
+        "MEF",
+        "LMEF",
+        "AULA MEF ALE2",
+        "MEF ALE2"
+      ]
+    },
+    "A1": {
+      "buildingId": "ed2",
+      "floor": "Piano Terra",
+      "capacity": 250,
+      "roomType": "Aula",
+      "aliases": [
+        "A1",
+        "A01",
+        "Aula A1"
+      ]
+    },
+    "A2": {
+      "buildingId": "ed2",
+      "floor": "Piano Terra",
+      "capacity": 250,
+      "roomType": "Aula",
+      "aliases": [
+        "A2",
+        "A02",
+        "Aula A2"
+      ]
+    },
+    "A3": {
+      "buildingId": "ed2",
+      "floor": "Piano Terra",
+      "capacity": 250,
+      "roomType": "Aula",
+      "aliases": [
+        "A3",
+        "A03",
+        "Aula A3"
+      ]
+    },
+    "A4": {
+      "buildingId": "ed2",
+      "floor": "Piano Terra",
+      "capacity": 220,
+      "roomType": "Aula",
+      "aliases": [
+        "A4",
+        "A04",
+        "Aula A4"
+      ]
+    },
+    "A5": {
+      "buildingId": "ed2",
+      "floor": "Piano Terra",
+      "capacity": 220,
+      "roomType": "Aula",
+      "aliases": [
+        "A5",
+        "A05",
+        "Aula A5"
+      ]
+    },
+    "A6": {
+      "buildingId": "ed2",
+      "floor": "Piano Terra",
+      "capacity": 220,
+      "roomType": "Aula",
+      "aliases": [
+        "A6",
+        "A06",
+        "Aula A6"
+      ]
+    },
+    "A7": {
+      "buildingId": "ed2",
+      "floor": "Piano Terra",
+      "capacity": 220,
+      "roomType": "Aula",
+      "aliases": [
+        "A7",
+        "A07",
+        "Aula A7"
+      ]
+    },
+    "A8": {
+      "buildingId": "ed2",
+      "floor": "Piano Terra",
+      "capacity": 220,
+      "roomType": "Aula",
+      "aliases": [
+        "A8",
+        "A08",
+        "Aula A8"
+      ]
+    },
+    "B1": {
+      "buildingId": "ed2",
+      "floor": "Piano 1",
+      "capacity": 144,
+      "roomType": "Aula",
+      "aliases": [
+        "B1",
+        "B01",
+        "Aula B1"
+      ]
+    },
+    "B2": {
+      "buildingId": "ed2",
+      "floor": "Piano 1",
+      "capacity": 144,
+      "roomType": "Aula",
+      "aliases": [
+        "B2",
+        "B02",
+        "Aula B2"
+      ]
+    },
+    "B3": {
+      "buildingId": "ed2",
+      "floor": "Piano 1",
+      "capacity": 144,
+      "roomType": "Aula",
+      "aliases": [
+        "B3",
+        "B03",
+        "Aula B3"
+      ]
+    },
+    "B4": {
+      "buildingId": "ed2",
+      "floor": "Piano 1",
+      "capacity": 144,
+      "roomType": "Aula",
+      "aliases": [
+        "B4",
+        "B04",
+        "Aula B4"
+      ]
+    },
+    "B5": {
+      "buildingId": "ed2",
+      "floor": "Piano 1",
+      "capacity": 126,
+      "roomType": "Aula",
+      "aliases": [
+        "B5",
+        "B05",
+        "Aula B5"
+      ]
+    },
+    "B6": {
+      "buildingId": "ed2",
+      "floor": "Piano 1",
+      "capacity": 126,
+      "roomType": "Aula",
+      "aliases": [
+        "B6",
+        "B06",
+        "Aula B6"
+      ]
+    },
+    "B7": {
+      "buildingId": "ed2",
+      "floor": "Piano 1",
+      "capacity": 126,
+      "roomType": "Aula",
+      "aliases": [
+        "B7",
+        "B07",
+        "Aula B7"
+      ]
+    },
+    "B8": {
+      "buildingId": "ed2",
+      "floor": "Piano 1",
+      "capacity": 126,
+      "roomType": "Aula",
+      "aliases": [
+        "B8",
+        "B08",
+        "Aula B8"
+      ]
+    },
+    "C1": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "C1",
+        "C01",
+        "Aula C1"
+      ]
+    },
+    "C2": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "C2",
+        "C02",
+        "Aula C2"
+      ]
+    },
+    "C3": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "C3",
+        "C03",
+        "Aula C3"
+      ]
+    },
+    "C5": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "C5",
+        "C05",
+        "Aula C5",
+        "Aula C05"
+      ]
+    },
+    "C6": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "C6",
+        "C06",
+        "Aula C6",
+        "Aula C06"
+      ]
+    },
+    "C7": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "C7",
+        "C07",
+        "Aula C7",
+        "Aula C07"
+      ]
+    },
+    "C8": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "C8",
+        "C08",
+        "Aula C8",
+        "Aula C08"
+      ]
+    },
+    "C9": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 35,
+      "roomType": "Aula",
+      "aliases": [
+        "C9",
+        "C09",
+        "Aula C9",
+        "Aula C09"
+      ]
+    },
+    "C10": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 35,
+      "roomType": "Aula",
+      "aliases": [
+        "C10",
+        "Aula C10"
+      ]
+    },
+    "C11": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 35,
+      "roomType": "Aula",
+      "aliases": [
+        "C11",
+        "Aula C11"
+      ]
+    },
+    "C12": {
+      "buildingId": "ed2",
+      "floor": "Piano 2",
+      "capacity": 35,
+      "roomType": "Aula",
+      "aliases": [
+        "C12",
+        "Aula C12"
+      ]
+    },
+    "D1": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "D1",
+        "D01",
+        "Aula D1"
+      ]
+    },
+    "D2": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 42,
+      "roomType": "Aula",
+      "aliases": [
+        "D2",
+        "D02",
+        "Aula D2"
+      ]
+    },
+    "D3": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 56,
+      "roomType": "Aula",
+      "aliases": [
+        "D3",
+        "D03",
+        "Aula D3"
+      ]
+    },
+    "D6": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "D6",
+        "D06",
+        "Aula D6"
+      ]
+    },
+    "D7": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "D7",
+        "D07",
+        "Aula D7"
+      ]
+    },
+    "D10": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "D10",
+        "Aula D10"
+      ]
+    },
+    "D11": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "D11",
+        "Aula D11"
+      ]
+    },
+    "D12": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "D12",
+        "Aula D12"
+      ]
+    },
+    "D13": {
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "D13",
+        "Aula D13"
+      ]
+    },
+    "DISES_SEM1": {
+      "name": "Aula Seminari DEMI",
+      "buildingId": "ed3",
+      "floor": "Piano Terra",
+      "capacity": 50,
+      "roomType": "Seminari",
+      "aliases": [
+        "Aula Seminari DEMI",
+        "Aula Seminari",
+        "Seminari DEMI"
+      ]
+    },
+    "DISES_SEM2": {
+      "name": "Aula Seminari DiSES",
+      "buildingId": "ed3",
+      "floor": "Piano Primo",
+      "capacity": 50,
+      "roomType": "Seminari",
+      "aliases": [
+        "Aula Seminari DiSES",
+        "Seminari DiSES",
+        "Aula DiSES"
+      ]
+    },
+    "ED3_LAB_STAT": {
+      "name": "Aula Informatica / Statistica",
+      "buildingId": "ed3",
+      "floor": "Piano Primo",
+      "capacity": 40,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Lab. Statistica",
+        "Lab Informatico Economia",
+        "Laboratorio Informatico Economia",
+        "Aula Informatica Economia"
+      ]
+    },
+    "DMA_A": {
+      "name": "Aula A (DMA)",
+      "buildingId": "ed5a",
+      "floor": "Piano Terra",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "A",
+        "Aula A DMA",
+        "DMA A"
+      ]
+    },
+    "DMA_B": {
+      "name": "Aula B (DMA)",
+      "buildingId": "ed5a",
+      "floor": "Piano Terra",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "B",
+        "Aula B DMA",
+        "DMA B"
+      ]
+    },
+    "DMA_C": {
+      "name": "Aula C (DMA)",
+      "buildingId": "ed5a",
+      "floor": "Piano Terra",
+      "capacity": 40,
+      "roomType": "Aula",
+      "aliases": [
+        "C",
+        "Aula C DMA",
+        "DMA C"
+      ]
+    },
+    "DMA_D": {
+      "name": "Aula D (DMA)",
+      "buildingId": "ed5a",
+      "floor": "Piano 2",
+      "capacity": 40,
+      "roomType": "Aula",
+      "aliases": [
+        "D",
+        "Aula D DMA",
+        "DMA D"
+      ]
+    },
+    "DMA_E": {
+      "name": "Aula E (DMA)",
+      "buildingId": "ed5a",
+      "floor": "Piano 2",
+      "capacity": 40,
+      "roomType": "Aula",
+      "aliases": [
+        "E",
+        "Aula E DMA",
+        "DMA E"
+      ]
+    },
+    "DMA_F": {
+      "name": "Aula F (DMA)",
+      "buildingId": "ed5a",
+      "floor": "Piano 2",
+      "capacity": 40,
+      "roomType": "Aula",
+      "aliases": [
+        "F",
+        "Aula F DMA",
+        "DMA F"
+      ]
+    },
+    "DMA_G": {
+      "name": "Aula G (DMA)",
+      "buildingId": "ed5a",
+      "floor": "Piano 2",
+      "capacity": 40,
+      "roomType": "Aula",
+      "aliases": [
+        "G",
+        "Aula G DMA",
+        "DMA G"
+      ]
+    },
+    "INFMAT": {
+      "name": "InfMat (Lab. Informatica)",
+      "buildingId": "ed5a",
+      "floor": "Piano Terra",
+      "capacity": 35,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "InfMat (aula informatica)",
+        "InfMat",
+        "Laboratorio InfMat"
+      ]
+    },
+    "CH1": {
+      "buildingId": "ed5b",
+      "floor": "Piano Terra",
+      "capacity": 42,
+      "roomType": "Aula",
+      "aliases": [
+        "CH1",
+        "Aula CH1"
+      ]
+    },
+    "CH2": {
+      "buildingId": "ed5b",
+      "floor": "Piano Terra",
+      "capacity": 42,
+      "roomType": "Aula",
+      "aliases": [
+        "CH2",
+        "Aula CH2"
+      ]
+    },
+    "COB1": {
+      "buildingId": "ed5b",
+      "floor": "Piano 1",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "COB1",
+        "Aula COB1"
+      ]
+    },
+    "COB2": {
+      "buildingId": "ed5b",
+      "floor": "Piano 1",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "COB2",
+        "Aula COB2"
+      ]
+    },
+    "INFCHIM": {
+      "name": "InfChim (Lab. Informatica)",
+      "buildingId": "ed5b",
+      "floor": "Piano Terra",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "InfChim (aula informatica)",
+        "InfChim"
+      ]
+    },
+    "CH_LAB_1": {
+      "name": "Lab. -1Mb01",
+      "buildingId": "ed5b",
+      "floor": "Piano -1",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Lab. -1Mb01 (laboratorio)",
+        "Lab. -1Mb01"
+      ]
+    },
+    "CH_LAB_2": {
+      "name": "Lab. -1Mb02",
+      "buildingId": "ed5b",
+      "floor": "Piano -1",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Lab. -1Mb02 (laboratorio)",
+        "Lab. -1Mb02"
+      ]
+    },
+    "CH_LAB_3": {
+      "name": "Lab. 0N30",
+      "buildingId": "ed5b",
+      "floor": "Piano Terra",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Lab. 0N30 (laboratorio)",
+        "Lab. 0N30"
+      ]
+    },
+    "CH_LAB_4": {
+      "name": "Lab. 0N31",
+      "buildingId": "ed5b",
+      "floor": "Piano Terra",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Lab. 0N31 (laboratorio)",
+        "Lab. 0N31"
+      ]
+    },
+    "0M01": {
+      "buildingId": "ed6",
+      "floor": "Livello 0M–0N",
+      "capacity": 45,
+      "roomType": "Aula",
+      "aliases": [
+        "0M01",
+        "0Ma01",
+        "0Ma-01",
+        "Aula 0M01"
+      ]
+    },
+    "0M02": {
+      "buildingId": "ed6",
+      "floor": "Livello 0M–0N",
+      "capacity": 45,
+      "roomType": "Aula",
+      "aliases": [
+        "0M02",
+        "0Ma02",
+        "0Ma-02",
+        "Aula 0M02"
+      ]
+    },
+    "0M03": {
+      "buildingId": "ed6",
+      "floor": "Livello 0M–0N",
+      "capacity": 45,
+      "roomType": "Aula",
+      "aliases": [
+        "0M03",
+        "0Ma03",
+        "0Ma-03",
+        "Aula 0M03"
+      ]
+    },
+    "0M04": {
+      "buildingId": "ed6",
+      "floor": "Livello 0M–0N",
+      "capacity": 45,
+      "roomType": "Aula",
+      "aliases": [
+        "0M04",
+        "0Ma04",
+        "0Ma-04",
+        "Aula 0M04"
+      ]
+    },
+    "0M05": {
+      "buildingId": "ed6",
+      "floor": "Livello 0M–0N",
+      "capacity": 45,
+      "roomType": "Aula",
+      "aliases": [
+        "0M05",
+        "0Ma05",
+        "0Ma-05",
+        "Aula 0M05"
+      ]
+    },
+    "FIS_MECC1": {
+      "name": "Lab. Mecc. e Term. 1 (0Ma07)",
+      "buildingId": "ed6",
+      "floor": "Livello 0M–0N",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Meccanica e Termodinamica 1 (laboratorio)",
+        "Meccanica e Termodinamica 1",
+        "0Ma07"
+      ]
+    },
+    "FIS_MECC2": {
+      "name": "Lab. Mecc. e Term. 2 (0Ma08)",
+      "buildingId": "ed6",
+      "floor": "Livello 0M–0N",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Meccanica e Termodinamica 2 (laboratorio)",
+        "Meccanica e Termodinamica 2",
+        "0Ma08"
+      ]
+    },
+    "FIS_MECC3": {
+      "name": "Lab. Mecc. e Term. 3 (0N02)",
+      "buildingId": "ed6",
+      "floor": "Livello 0M–0N",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Meccanica e Termodinamica 3 (laboratorio)",
+        "Meccanica e Termodinamica 3",
+        "0N02"
+      ]
+    },
+    "1N03": {
+      "buildingId": "ed6",
+      "floor": "Piano 3 · Liv. 1M–1N",
+      "capacity": 50,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "1N03",
+        "1N-03",
+        "Aula 1N03"
+      ]
+    },
+    "1N07": {
+      "buildingId": "ed6",
+      "floor": "Piano 3 · Liv. 1M–1N",
+      "capacity": 50,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "1N07",
+        "1N-07",
+        "Aula 1N07"
+      ]
+    },
+    "FIS_ELET1": {
+      "name": "Lab. Elettronica (1N06)",
+      "buildingId": "ed6",
+      "floor": "Piano 3 · Liv. 1M–1N",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Elettronica 1 (laboratorio)",
+        "Elettronica 1",
+        "Elettronica 2 (laboratorio)",
+        "1N06"
+      ]
+    },
+    "FIS_EMAG": {
+      "name": "Lab. Elettromagnetismo (1N05)",
+      "buildingId": "ed6",
+      "floor": "Piano 3 · Liv. 1M–1N",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "1N05",
+        "Elettromagnetismo",
+        "Lab. Elettromagnetismo"
+      ]
+    },
+    "FIS_OTTICA": {
+      "name": "Lab. Ottica (1N04)",
+      "buildingId": "ed6",
+      "floor": "Piano 3 · Liv. 1M–1N",
+      "capacity": 30,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "Ottica (laboratorio)",
+        "Ottica",
+        "Ottica e Optometria 1 (laboratorio)",
+        "1N04"
+      ]
+    },
+    "1G09": {
+      "name": "Aula 1G09",
+      "buildingId": "ed6",
+      "floor": "Piano 3 · Liv. 1H–1G",
+      "capacity": 45,
+      "roomType": "Aula",
+      "aliases": [
+        "1G09",
+        "1G-09",
+        "Aula 1G09"
+      ]
+    },
+    "AULA_CAIANIELLO": {
+      "name": "Aula Caianiello (-2Ma05a)",
+      "buildingId": "ed6",
+      "floor": "Piano Terra · Liv. -2M",
+      "capacity": 200,
+      "roomType": "Aula Magna",
+      "aliases": [
+        "Aula Caianiello",
+        "Caianiello",
+        "-2Ma05a",
+        "-2Ma-05a"
+      ]
+    },
+    "BIO1": {
+      "buildingId": "ed7",
+      "floor": "Piano Terra",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "BIO1",
+        "BIO 1",
+        "Aula BIO1",
+        "P0A1",
+        "AULA P0A1"
+      ]
+    },
+    "BIO2": {
+      "buildingId": "ed7",
+      "floor": "Piano Terra",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "BIO2",
+        "BIO 2",
+        "Aula BIO2"
+      ]
+    },
+    "BIO3": {
+      "buildingId": "ed7",
+      "floor": "Piano Terra",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "BIO3",
+        "BIO 3",
+        "Aula BIO3"
+      ]
+    },
+    "BIO4": {
+      "buildingId": "ed7",
+      "floor": "Piano 1",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "BIO4",
+        "BIO 4",
+        "Aula BIO4"
+      ]
+    },
+    "BIO5": {
+      "buildingId": "ed7",
+      "floor": "Piano 1",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "BIO5",
+        "BIO 5",
+        "Aula BIO5",
+        "P2A2",
+        "AULA P2A2"
+      ]
+    },
+    "BIO6": {
+      "buildingId": "ed7",
+      "floor": "Piano 1",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "BIO6",
+        "BIO 6",
+        "Aula BIO6"
+      ]
+    },
+    "BIO7": {
+      "buildingId": "ed7",
+      "floor": "Piano 1",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "BIO7",
+        "BIO 7",
+        "Aula BIO7"
+      ]
+    },
+    "GIOVE": {
+      "name": "Aula Inf. 1 (Giove)",
+      "buildingId": "ed7",
+      "floor": "Piano Terra",
+      "capacity": 36,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "AULA INFORMATICA 1 (GIOVE)  (aula informatica)",
+        "AULA INFORMATICA 1 (GIOVE)",
+        "Giove"
+      ]
+    },
+    "SATURNO": {
+      "name": "Aula Inf. 2 (Saturno)",
+      "buildingId": "ed7",
+      "floor": "Piano Terra",
+      "capacity": 36,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "AULA INFORMATICA 2 (SATURNO) (aula informatica)",
+        "AULA INFORMATICA 2 (SATURNO)",
+        "Saturno"
+      ]
+    },
+    "NETTUNO": {
+      "name": "Aula Inf. 3 (Nettuno)",
+      "buildingId": "ed7",
+      "floor": "Piano Terra",
+      "capacity": 36,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "AULA INFORMATICA 3 (NETTUNO) (aula informatica)",
+        "AULA INFORMATICA 3 (NETTUNO)",
+        "Nettuno"
+      ]
+    },
+    "G1": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano Terra",
+      "capacity": 84,
+      "roomType": "Aula",
+      "aliases": [
+        "G1",
+        "G01",
+        "Aula G1"
+      ]
+    },
+    "G2": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano Terra",
+      "capacity": 84,
+      "roomType": "Aula",
+      "aliases": [
+        "G2",
+        "G02",
+        "Aula G2"
+      ]
+    },
+    "G3": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano Terra",
+      "capacity": 242,
+      "roomType": "Aula",
+      "aliases": [
+        "G3",
+        "G03",
+        "Aula G3",
+        "LG3",
+        "AULA LG3"
+      ]
+    },
+    "G4": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano Terra",
+      "capacity": 242,
+      "roomType": "Aula",
+      "aliases": [
+        "G4",
+        "G04",
+        "Aula G4",
+        "LG4",
+        "AULA LG4"
+      ]
+    },
+    "G5": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano Terra",
+      "capacity": 242,
+      "roomType": "Aula",
+      "aliases": [
+        "G5",
+        "G05",
+        "Aula G5",
+        "LG5",
+        "AULA LG5"
+      ]
+    },
+    "G6": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano Terra",
+      "capacity": 84,
+      "roomType": "Aula",
+      "aliases": [
+        "G6",
+        "G06",
+        "Aula G6"
+      ]
+    },
+    "G7": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano Terra",
+      "capacity": 84,
+      "roomType": "Aula",
+      "aliases": [
+        "G7",
+        "G07",
+        "Aula G7"
+      ]
+    },
+    "H1": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano 1",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "H1",
+        "H01",
+        "Aula H1"
+      ]
+    },
+    "H2": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano 1",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "H2",
+        "H02",
+        "Aula H2"
+      ]
+    },
+    "H3": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano 1",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "H3",
+        "H03",
+        "Aula H3"
+      ]
+    },
+    "H4": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano 1",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "H4",
+        "H04",
+        "Aula H4"
+      ]
+    },
+    "H5": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano 1",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "H5",
+        "H05",
+        "Aula H5"
+      ]
+    },
+    "H6": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8B · Piano 1",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "H6",
+        "H06",
+        "Aula H6"
+      ]
+    },
+    "T1": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano Terra",
+      "capacity": 232,
+      "roomType": "Aula",
+      "aliases": [
+        "T1",
+        "T01",
+        "Aula T1",
+        "Aula T01"
+      ]
+    },
+    "T2": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano Terra",
+      "capacity": 232,
+      "roomType": "Aula",
+      "aliases": [
+        "T2",
+        "T02",
+        "Aula T2",
+        "Aula T02"
+      ]
+    },
+    "T3": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano Terra",
+      "capacity": 232,
+      "roomType": "Aula",
+      "aliases": [
+        "T3",
+        "T03",
+        "Aula T3",
+        "Aula T03"
+      ]
+    },
+    "T4": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano Terra",
+      "capacity": 232,
+      "roomType": "Aula",
+      "aliases": [
+        "T4",
+        "T04",
+        "Aula T4",
+        "Aula T04"
+      ]
+    },
+    "T5": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano 2",
+      "capacity": 156,
+      "roomType": "Aula",
+      "aliases": [
+        "T5",
+        "T05",
+        "Aula T5",
+        "Aula T05"
+      ]
+    },
+    "T6": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano 2",
+      "capacity": 156,
+      "roomType": "Aula",
+      "aliases": [
+        "T6",
+        "T06",
+        "Aula T6",
+        "Aula T06"
+      ]
+    },
+    "T7": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano 2",
+      "capacity": 156,
+      "roomType": "Aula",
+      "aliases": [
+        "T7",
+        "T07",
+        "Aula T7",
+        "Aula T07"
+      ]
+    },
+    "T8": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano 2",
+      "capacity": 156,
+      "roomType": "Aula",
+      "aliases": [
+        "T8",
+        "T08",
+        "Aula T8",
+        "Aula T08"
+      ]
+    },
+    "T9": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano 2",
+      "capacity": 156,
+      "roomType": "Aula",
+      "aliases": [
+        "T9",
+        "T09",
+        "Aula T9",
+        "Aula T09"
+      ]
+    },
+    "T10": {
+      "buildingId": "ed8",
+      "floor": "Corpo 8A · Piano 2",
+      "capacity": 156,
+      "roomType": "Aula",
+      "aliases": [
+        "T10",
+        "Aula T10"
+      ]
+    },
+    "GEO-1": {
+      "buildingId": "ed10",
+      "floor": "Settore L2 · Piano Terra",
+      "capacity": 89,
+      "roomType": "Aula",
+      "aliases": [
+        "GEO-1",
+        "GEO 1",
+        "GEO1"
+      ]
+    },
+    "GEO-2": {
+      "buildingId": "ed10",
+      "floor": "Settore L2 · Piano Terra",
+      "capacity": 80,
+      "roomType": "Aula",
+      "aliases": [
+        "GEO-2",
+        "GEO 2",
+        "GEO2"
+      ]
+    },
+    "GEO-3": {
+      "buildingId": "ed10",
+      "floor": "Settore L2 · Piano Terra",
+      "capacity": 70,
+      "roomType": "Aula",
+      "aliases": [
+        "GEO-3",
+        "GEO 3",
+        "GEO3"
+      ]
+    },
+    "GEO-4": {
+      "buildingId": "ed10",
+      "floor": "Settore L2 · Piano Terra",
+      "capacity": 60,
+      "roomType": "Aula",
+      "aliases": [
+        "GEO-4",
+        "GEO 4",
+        "GEO4"
+      ]
+    },
+    "GEO-5": {
+      "buildingId": "ed10",
+      "floor": "Settore L2 · Piano Terra",
+      "capacity": 45,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "GEO-5",
+        "GEO 5",
+        "Laboratorio di cartografia e fotointerpretazione (GEO-5)"
+      ]
+    },
+    "GEO-6": {
+      "buildingId": "ed10",
+      "floor": "Settore L2 · Piano Terra",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "GEO-6",
+        "GEO 6",
+        "GEO6"
+      ]
+    },
+    "GEO-7": {
+      "buildingId": "ed10",
+      "floor": "Settore L2 · Piano Terra",
+      "capacity": 40,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "GEO-7",
+        "GEO 7",
+        "Laboratorio di microscopia per mineralogia e petrografia (GEO-7)"
+      ]
+    },
+    "GEO-8": {
+      "buildingId": "ed10",
+      "floor": "Settore L3 · Piano Terra",
+      "capacity": 40,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "GEO-8",
+        "GEO 8",
+        "Laboratorio di microscopia per paleontologia e sedimentologia (GEO-8)"
+      ]
+    },
+    "GEO-9": {
+      "buildingId": "ed10",
+      "floor": "Settore L3 · Piano Terra",
+      "capacity": 35,
+      "roomType": "Laboratorio",
+      "aliases": [
+        "GEO-9",
+        "GEO 9",
+        "Laboratorio informatico (GEO-9)"
+      ]
+    },
+    "GEO-10": {
+      "buildingId": "ed10",
+      "floor": "Settore L3 · Piano Terra",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "GEO-10",
+        "GEO 10",
+        "GEO10"
+      ]
+    },
+    "GEO-11": {
+      "buildingId": "ed10",
+      "floor": "Settore L3 · Piano Terra",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "GEO-11",
+        "GEO 11",
+        "GEO11"
+      ]
+    },
+    "D8": {
+      "name": "D8",
+      "buildingId": "ed2",
+      "floor": "Piano 3",
+      "capacity": 50,
+      "roomType": "Aula",
+      "aliases": [
+        "D8",
+        "AULA D8",
+        "D 8"
+      ]
+    }
+  }
+}
