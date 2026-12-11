@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AulaSeek · Editor Mappe SVG</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #273549;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --green: #10b981;
+      --red: #f43f5e;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: 13px;
+    }
+    .app {
+      display: grid;
+      grid-template-rows: 48px 1fr;
+      grid-template-columns: 270px 1fr 310px;
+      height: 100vh;
+    }
+    /* Top bar */
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 14px;
+      background: var(--panel); border-bottom: 1px solid var(--border);
+    }
+    .topbar-left, .topbar-center, .topbar-right {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .brand {
+      font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px;
+      margin-right: 6px;
+    }
+    .brand-badge {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: linear-gradient(135deg, #6366f1, #2563eb);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 13px;
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      background: #0f172a; color: var(--text);
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 5px 8px; font-size: 12px; outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    button {
+      background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 5px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    button:hover { background: #29384f; border-color: #3b4f6e; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover { background: var(--accent-hover); }
+    button.success { background: #059669; border-color: #059669; color: #fff; }
+    button.success:hover { background: #047857; }
+    button.danger { background: #9f1239; border-color: #be123c; color: #fff; }
+    button.danger:hover { background: #be123c; }
+    button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.sm { padding: 3px 7px; font-size: 11px; }
+
+    /* Sidebars */
+    .sidebar-left, .sidebar-right {
+      background: var(--panel);
+      overflow-y: auto;
+      padding: 10px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .sidebar-left { border-right: 1px solid var(--border); }
+    .sidebar-right { border-left: 1px solid var(--border); }
+
+    .section-title {
+      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .add-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    }
+    .item-list {
+      display: flex; flex-direction: column; gap: 3px;
+      max-height: 220px; overflow-y: auto;
+    }
+    .item-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 8px; border-radius: 6px; cursor: pointer;
+      background: transparent; border: 1px solid transparent;
+      font-size: 12px;
+    }
+    .item-row:hover { background: rgba(99, 102, 241, 0.12); }
+    .item-row.selected {
+      background: rgba(99, 102, 241, 0.24);
+      border-color: var(--accent); color: #fff; font-weight: 700;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .item-tag {
+      font-size: 10px; color: var(--muted); background: #0f172a;
+      padding: 1px 5px; border-radius: 4px; flex-shrink: 0;
+    }
+
+    /* Canvas area */
+    .canvas-wrap {
+      position: relative; overflow: hidden;
+      background: radial-gradient(circle at 1px 1px, #1e293b 1px, transparent 0) 0 0 / 20px 20px, #070c18;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none;
+    }
+    .canvas-hud {
+      position: absolute; top: 10px; left: 10px; z-index: 10;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: rgba(17, 24, 39, 0.9); border: 1px solid var(--border);
+      padding: 5px 8px; border-radius: 9px; backdrop-filter: blur(6px);
+    }
+    .canvas-coords {
+      position: absolute; bottom: 10px; left: 10px; z-index: 10;
+      background: rgba(17, 24, 39, 0.88); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 7px; font-family: monospace; font-size: 11px; color: var(--muted);
+    }
+    .canvas-help {
+      position: absolute; bottom: 10px; right: 10px; z-index: 10;
+      background: rgba(17, 24, 39, 0.88); border: 1px solid var(--border);
+      padding: 4px 8px; border-radius: 7px; font-size: 11px; color: var(--muted);
+    }
+    svg#editorSvg {
+      width: 100%; height: 100%;
+      cursor: default;
+    }
+    .svg-selectable { cursor: move; }
+    .svg-selectable:hover { filter: brightness(1.18); }
+    .handle-rect {
+      fill: #ffffff; stroke: #6366f1; stroke-width: 1.5;
+    }
+    .handle-vertex {
+      fill: #f59e0b; stroke: #ffffff; stroke-width: 1.5; cursor: grab;
+    }
+    .handle-vertex:hover { fill: #fbbf24; r: 6.5; }
+    .handle-label {
+      fill: #38bdf8; stroke: #ffffff; stroke-width: 1.5; cursor: move;
+    }
+    .handle-angle {
+      fill: #06b6d4; stroke: #ffffff; stroke-width: 1.5; cursor: grab;
+    }
+    .canvas-wrap.drag-over {
+      outline: 3px dashed #06b6d4;
+      outline-offset: -8px;
+      background: radial-gradient(circle at 1px 1px, #164e63 1px, transparent 0) 0 0 / 20px 20px, #082032;
+    }
+    .vp-preview {
+      width: 100%; max-height: 150px; object-fit: cover;
+      border-radius: 8px; border: 1px solid var(--border); background: #020617;
+    }
+
+    /* Form grid in inspector */
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .row4 input { width: 100%; padding: 4px 5px; text-align: center; }
+    .slider-row { display: flex; align-items: center; gap: 8px; }
+    .slider-row input[type="range"] { flex: 1; }
+    .slider-val { font-family: monospace; font-size: 11px; width: 42px; text-align: right; color: var(--muted); }
+
+    .dirty-pill {
+      display: none; padding: 2px 7px; border-radius: 99px;
+      background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fcd34d; font-size: 11px; font-weight: 700;
+    }
+    .dirty-pill.show { display: inline-flex; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 100; padding: 10px 16px; border-radius: 10px;
+      background: #1e293b; border: 1px solid var(--border); color: #fff;
+      font-weight: 600; font-size: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      max-width: 600px; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+    .toast.ok { background: #064e3b; border-color: #10b981; }
+    .toast.err { background: #4c0519; border-color: #f43f5e; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-badge">A</span>
+          <span>AulaSeek Map Editor</span>
+        </div>
+        <select id="buildingSelect" title="Edificio"></select>
+        <select id="floorSelect" title="Piano"></select>
+        <span id="dirtyPill" class="dirty-pill">Modifiche non salvate</span>
+      </div>
+
+      <div class="topbar-center">
+        <button id="btnUndo" title="Annulla (Ctrl+Z)">↶ Annulla</button>
+        <button id="btnRedo" title="Ripeti (Ctrl+Y)">↷ Ripeti</button>
+        <button id="btnDuplicate" title="Duplica selezionato (Ctrl+D)">⧉ Duplica</button>
+        <button id="btnDelete" class="danger" title="Elimina selezionato (Canc)">✕ Elimina</button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnSave" class="primary" title="Salva in data/msa_buildings.json (Ctrl+S)">💾 Salva</button>
+        <button id="btnPublish" class="success" title="Salva, squash a 1 commit e pubblica su GitHub Pages">🚀 Salva &amp; Pubblica</button>
+      </div>
+    </header>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-left">
+      <div class="card">
+        <div class="section-title">Aggiungi elemento</div>
+        <div class="add-grid">
+          <button id="addRoom">+ Aula</button>
+          <button id="addSpace">+ Stanza / WC</button>
+          <button id="addCorridor">+ Corridoio</button>
+          <button id="addStairs">+ Scala</button>
+          <button id="addViewpoint" style="background:#0e7490;border-color:#0891b2;color:#fff;">👁 + Viewpoint</button>
+          <button id="addZone">+ Settore</button>
+          <button id="editShell" style="grid-column:span 2;">⬠ Modifica Guscio</button>
+        </div>
+        <input type="file" id="vpFileInput" accept="image/*" multiple style="display:none;" />
+        <div style="font-size:10.5px;color:var(--muted);line-height:1.3;">
+          💡 Puoi anche <b>trascinare una foto</b> direttamente sopra il corridoio sulla mappa!
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Aule (clicca per modificare)</span><span id="cntRooms">0</span></div>
+        <div id="listRooms" class="item-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Stanze, WC, Lab, Uffici</span><span id="cntSpaces">0</span></div>
+        <div id="listSpaces" class="item-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Corridoi</span><span id="cntCorridors">0</span></div>
+        <div id="listCorridors" class="item-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>📷 Viewpoints (Foto)</span><span id="cntViewpoints">0</span></div>
+        <div id="listViewpoints" class="item-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Settori &amp; Scale</span><span id="cntExtras">0</span></div>
+        <div id="listExtras" class="item-list"></div>
+      </div>
+    </aside>
+
+    <!-- CENTER CANVAS -->
+    <main class="canvas-wrap" id="canvasWrap">
+      <div class="canvas-hud">
+        <button class="sm" id="btnZoomOut">−</button>
+        <span id="zoomLabel" style="font-family:monospace;font-size:11px;min-width:40px;text-align:center;">100%</span>
+        <button class="sm" id="btnZoomIn">+</button>
+        <button class="sm" id="btnZoomFit">Adatta</button>
+        <span style="color:var(--border)">|</span>
+        <label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;">
+          Snap:
+          <select id="snapSelect" style="padding:2px 4px;font-size:11px;">
+            <option value="1">Off</option>
+            <option value="2" selected>2px</option>
+            <option value="5">5px</option>
+            <option value="10">10px</option>
+          </select>
+        </label>
+        <label style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
+          <input type="checkbox" id="chkGrid" checked /> Griglia
+        </label>
+      </div>
+
+      <svg id="editorSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+      <div class="canvas-coords" id="coordsHud">x: 0, y: 0</div>
+      <div class="canvas-help">Rotella: zoom · Spazio+Trascina: sposta vista · Doppio click lato poligono: +vertice · Click destro vertice: elimina</div>
+    </main>
+
+    <!-- RIGHT INSPECTOR -->
+    <aside class="sidebar-right">
+      <!-- CAD OVERLAY CARD -->
+      <div class="card">
+        <div class="section-title">Planimetria CAD (Ricalco sotto)</div>
+        <select id="cadSelect"></select>
+        <div class="slider-row">
+          <span style="font-size:11px;color:var(--muted);width:54px;">Opacità</span>
+          <input type="range" id="cadOpacity" min="0" max="100" value="0" />
+          <span class="slider-val" id="cadOpacityVal">0%</span>
+        </div>
+        <div class="slider-row">
+          <span style="font-size:11px;color:var(--muted);width:54px;">Scala</span>
+          <input type="range" id="cadScale" min="30" max="250" value="100" />
+          <span class="slider-val" id="cadScaleVal">100%</span>
+        </div>
+        <div class="slider-row">
+          <span style="font-size:11px;color:var(--muted);width:54px;">Ruota</span>
+          <input type="range" id="cadRotate" min="-180" max="180" value="0" />
+          <span class="slider-val" id="cadRotateVal">0°</span>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Offset X</label><input type="number" id="cadX" value="0" step="5" /></div>
+          <div class="field"><label>Offset Y</label><input type="number" id="cadY" value="0" step="5" /></div>
+        </div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <button class="sm" data-cad-rot="0">0°</button>
+          <button class="sm" data-cad-rot="90">90°</button>
+          <button class="sm" data-cad-rot="180">180°</button>
+          <button class="sm" data-cad-rot="-90">-90°</button>
+          <button class="sm" id="cadReset">Reset</button>
+        </div>
+      </div>
+
+      <!-- SELECTED ELEMENT INSPECTOR -->
+      <div class="card" id="inspectorCard">
+        <div class="section-title">Proprietà elemento</div>
+        <div id="inspectorBody" style="color:var(--muted);font-size:12px;">
+          Clicca un elemento sulla mappa o nella lista a sinistra per modificarlo.
+        </div>
+      </div>
+
+      <!-- FLOOR SETTINGS -->
+      <div class="card">
+        <div class="section-title">Impostazioni Piano</div>
+        <div class="row2">
+          <div class="field"><label>Larghezza viewBox</label><input type="number" id="vbW" step="10" /></div>
+          <div class="field"><label>Altezza viewBox</label><input type="number" id="vbH" step="10" /></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Stanze totali</label><input type="number" id="flSpaces" /></div>
+          <div class="field"><label>Aule totali</label><input type="number" id="flAule" /></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    let buildings = [];
+    let campusViewpoints = [];
+    let allCadFiles = [];
+    let bIdx = 0; // -1 = Mappa Principale Campus
+    let fIdx = 0;
+    let selection = null; // { type: 'room'|'space'|'corridor'|'zone'|'landmark'|'viewpoint'|'shell', index: number }
+    let dirty = false;
+
+    const CAMPUS_SHAPES = [
+      { id: "Ed. 1", color: "#6d28d9", x: 356, y: 473, path: "M 285 456 L 348 456 L 348 446 L 435 446 L 435 456 L 478 456 L 478 446 L 516 446 L 516 472 L 490 472 L 490 488 L 315 488 L 315 478 L 285 478 Z" },
+      { id: "Ed. 2", color: "#2563eb", x: 364, y: 416, path: "M 326 392 L 382 392 L 382 400 L 404 400 L 404 392 L 468 392 L 468 400 L 538 400 L 538 412 L 472 412 L 472 432 L 398 432 L 398 424 L 376 424 L 376 432 L 326 432 L 326 418 L 304 418 L 304 406 L 326 406 Z" },
+      { id: "Ed. 3", color: "#059669", x: 492, y: 356, path: "M 454 328 L 636 328 L 636 376 L 580 376 L 580 364 L 542 364 L 542 376 L 454 376 Z" },
+      { id: "Ed. 4", color: "#78350f", x: 719, y: 312, path: "M 702 288 L 736 288 L 736 344 L 702 344 Z" },
+      { id: "Ed. 5a", color: "#0284c7", x: 522, y: 303, path: "M 480 288 L 502 288 L 510 270 L 522 270 L 522 282 L 542 282 L 546 270 L 560 270 L 564 294 L 598 294 L 598 312 L 480 312 Z" },
+      { id: "Ed. 5b", color: "#0891b2", x: 368, y: 299, path: "M 294 218 L 310 218 L 310 280 L 348 280 L 352 264 L 368 264 L 372 280 L 390 280 L 394 264 L 412 264 L 416 280 L 434 280 L 438 264 L 456 264 L 460 280 L 478 280 L 478 312 L 436 312 L 436 356 L 414 356 L 414 312 L 294 312 Z" },
+      { id: "Ed. 6", color: "#7c3aed", x: 311, y: 162, path: "M 296 102 L 320 102 L 320 110 L 368 110 L 368 124 L 394 124 L 394 150 L 352 150 L 352 134 L 326 134 L 326 184 L 386 184 L 386 176 L 434 176 L 424 190 L 404 190 L 404 196 L 432 196 L 424 212 L 368 212 L 368 204 L 326 204 L 326 212 L 296 212 Z" },
+      { id: "Ed. 7", color: "#d97706", x: 256, y: 130, path: "M 180 72 L 196 72 L 196 116 L 234 116 L 238 102 L 254 102 L 258 116 L 274 116 L 278 102 L 292 102 L 292 146 L 198 146 L 198 186 L 180 186 Z" },
+      { id: "Ed. 8", color: "#dc2626", x: 66, y: 192, path: "M 88 122 L 106 122 L 106 196 L 130 196 L 130 226 L 170 226 L 170 246 L 136 246 L 136 258 L 108 258 L 108 246 L 32 246 L 32 216 L 46 216 L 28 190 L 58 148 L 88 148 Z" },
+      { id: "Ed. 9", color: "#9333ea", x: 156, y: 184, path: "M 140 156 L 176 156 L 176 218 L 134 218 L 134 176 Z" },
+      { id: "Ed. 10", color: "#db2777", x: 236, y: 248, path: "M 196 186 L 284 186 L 284 212 L 274 212 L 274 306 L 166 306 L 188 264 L 188 198 L 196 198 Z" },
+    ];
+    let campusFloorProxy = { id: "campus", label: "Mappa Campus MSA", viewBox: "0 0 780 560", rooms: [], spaces: [], corridors: [], zones: [], landmarks: [], viewpoints: campusViewpoints };
+
+    // Undo/Redo stacks (store JSON snapshots of current floor)
+    let undoStack = [];
+    let redoStack = [];
+
+    // Viewport pan/zoom
+    let cam = { x: 0, y: 0, zoom: 1 };
+    let snapSize = 2;
+    let showGrid = true;
+    let spacePressed = false;
+
+    // CAD tracing state
+    let cad = { src: "", opacity: 0, scale: 100, rotate: 0, x: 0, y: 0 };
+
+    // Active drag state
+    let drag = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg, kind = "ok", ms = 3200) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.className = "toast show " + kind;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = "toast"; }, ms);
+    }
+
+    function setDirty(val = true) {
+      dirty = val;
+      $("dirtyPill").classList.toggle("show", dirty);
+    }
+
+    function currentBuilding() { return bIdx === -1 ? null : buildings[bIdx]; }
+    function currentFloor() { return bIdx === -1 ? campusFloorProxy : currentBuilding()?.floors?.[fIdx]; }
+
+    function pushUndo() {
+      const fl = currentFloor();
+      if (!fl) return;
+      undoStack.push(JSON.stringify(fl));
+      if (undoStack.length > 60) undoStack.shift();
+      redoStack = [];
+      setDirty(true);
+    }
+
+    function snap(v) {
+      return snapSize <= 1 ? Math.round(v) : Math.round(v / snapSize) * snapSize;
+    }
+
+    // ---- SVG Path Polygon Helpers (M/L/Z + A preserved) ----
+    function parsePathPoints(d) {
+      // Extract M/L/H/V vertices for simple polygons; returns null if complex arcs exist for vertex edit
+      if (!d) return [];
+      const hasArc = /[AaCcQqSsTt]/.test(d);
+      const tokens = d.match(/[A-Za-z]|-?\d+(?:\.\d+)?/g) || [];
+      const pts = [];
+      let cmd = "", i = 0;
+      while (i < tokens.length) {
+        if (/^[A-Za-z]$/.test(tokens[i])) {
+          cmd = tokens[i++];
+          if (cmd === "Z" || cmd === "z") continue;
+        }
+        if (cmd === "M" || cmd === "L") {
+          const x = parseFloat(tokens[i++]);
+          const y = parseFloat(tokens[i++]);
+          if (!Number.isNaN(x) && !Number.isNaN(y)) pts.push({ cmd, x, y });
+          if (cmd === "M") cmd = "L";
+        } else if (cmd === "A") {
+          // A rx ry rot large sweep x y -> skip 5 params, take endpoint
+          i += 5;
+          const x = parseFloat(tokens[i++]);
+          const y = parseFloat(tokens[i++]);
+          if (!Number.isNaN(x) && !Number.isNaN(y)) pts.push({ cmd: "A", x, y });
+        } else {
+          i++;
+        }
+      }
+      return { pts, hasArc };
+    }
+
+    function pointsToPath(pts) {
+      if (!pts.length) return "";
+      return pts.map((p, idx) => `${idx === 0 ? "M" : "L"} ${Math.round(p.x)} ${Math.round(p.y)}`).join(" ") + " Z";
+    }
+
+    function translatePath(d, dx, dy) {
+      if (!d) return d;
+      const tokens = d.match(/[A-Za-z]|-?\d+(?:\.\d+)?/g) || [];
+      let out = [];
+      let cmd = "", i = 0;
+      while (i < tokens.length) {
+        if (/^[A-Za-z]$/.test(tokens[i])) {
+          cmd = tokens[i++];
+          out.push(cmd);
+          continue;
+        }
+        if (cmd === "M" || cmd === "L") {
+          const x = Math.round(parseFloat(tokens[i++]) + dx);
+          const y = Math.round(parseFloat(tokens[i++]) + dy);
+          out.push(x, y);
+        } else if (cmd === "A") {
+          const rx = tokens[i++], ry = tokens[i++], rot = tokens[i++], lg = tokens[i++], sw = tokens[i++];
+          const x = Math.round(parseFloat(tokens[i++]) + dx);
+          const y = Math.round(parseFloat(tokens[i++]) + dy);
+          out.push(rx, ry, rot, lg, sw, x, y);
+        } else {
+          out.push(tokens[i++]);
+        }
+      }
+      return out.join(" ");
+    }
+
+    function transformPath(d, fn) {
+      const tokens = d.match(/[A-Za-z]|-?\d+(?:\.\d+)?/g) || [];
+      const parsed = parsePathPoints(d);
+      if (!parsed.pts.length) return d;
+      const cx = parsed.pts.reduce((s, p) => s + p.x, 0) / parsed.pts.length;
+      const cy = parsed.pts.reduce((s, p) => s + p.y, 0) / parsed.pts.length;
+      let out = [], cmd = "", i = 0;
+      while (i < tokens.length) {
+        if (/^[A-Za-z]$/.test(tokens[i])) { cmd = tokens[i++]; out.push(cmd); continue; }
+        if (cmd === "M" || cmd === "L") {
+          const [nx, ny] = fn(parseFloat(tokens[i++]), parseFloat(tokens[i++]), cx, cy);
+          out.push(Math.round(nx), Math.round(ny));
+        } else if (cmd === "A") {
+          const rx = tokens[i++], ry = tokens[i++], rot = tokens[i++], lg = tokens[i++], sw = tokens[i++];
+          const [nx, ny] = fn(parseFloat(tokens[i++]), parseFloat(tokens[i++]), cx, cy);
+          out.push(rx, ry, rot, lg, sw, Math.round(nx), Math.round(ny));
+        } else {
+          out.push(tokens[i++]);
+        }
+      }
+      return { path: out.join(" "), cx, cy };
+    }
+
+    function getSelectedItem() {
+      const fl = currentFloor();
+      if (!fl || !selection) return null;
+      if (selection.type === "room") return fl.rooms?.[selection.index] ?? null;
+      if (selection.type === "space") return fl.spaces?.[selection.index] ?? null;
+      if (selection.type === "corridor") return fl.corridors?.[selection.index] ?? null;
+      if (selection.type === "zone") return fl.zones?.[selection.index] ?? null;
+      if (selection.type === "landmark") return fl.landmarks?.[selection.index] ?? null;
+      if (selection.type === "viewpoint") return fl.viewpoints?.[selection.index] ?? null;
+      if (selection.type === "shell") return { shellPath: fl.shellPath || "" };
+      return null;
+    }
+
+    // ---- INIT ----
+    async function init() {
+      const [bRes, fRes, cRes] = await Promise.all([
+        fetch("/api/buildings"),
+        fetch("/api/floorplans"),
+        fetch("/api/campus-viewpoints"),
+      ]);
+      buildings = await bRes.json();
+      const fJson = await fRes.json();
+      allCadFiles = fJson.files || [];
+      campusViewpoints = await cRes.json();
+      campusFloorProxy.viewpoints = campusViewpoints;
+
+      const bSel = $("buildingSelect");
+      bSel.innerHTML =
+        `<option value="-1">🗺️ Mappa Principale Campus (Viewpoints)</option>` +
+        buildings.map((b, i) => `<option value="${i}">${b.code} · ${b.shortName}</option>`).join("");
+      bSel.onchange = () => {
+        bIdx = parseInt(bSel.value, 10);
+        fIdx = bIdx === -1 ? 0 : Math.max(0, buildings[bIdx].floors.findIndex((f) => f.defaultFloor));
+        selection = null; undoStack = []; redoStack = [];
+        populateFloors();
+        fitToView();
+        renderAll();
+      };
+
+      $("floorSelect").onchange = () => {
+        fIdx = parseInt($("floorSelect").value, 10);
+        selection = null; undoStack = []; redoStack = [];
+        populateCadSelect();
+        fitToView();
+        renderAll();
+      };
+
+      // Default to Ed. 8 if available, else 0
+      const ed8Idx = buildings.findIndex((b) => b.id === "ed8");
+      bIdx = ed8Idx >= 0 ? ed8Idx : 0;
+      bSel.value = String(bIdx);
+      fIdx = Math.max(0, buildings[bIdx].floors.findIndex((f) => f.defaultFloor));
+      populateFloors();
+      fitToView();
+      renderAll();
+    }
+
+    function populateFloors() {
+      const fSel = $("floorSelect");
+      if (bIdx === -1) {
+        fSel.innerHTML = `<option value="0">Mappa Esterna (780×560)</option>`;
+        fSel.value = "0";
+        populateCadSelect();
+        return;
+      }
+      const b = currentBuilding();
+      fSel.innerHTML = b.floors.map((f, i) => `<option value="${i}">${f.label} (${f.id})</option>`).join("");
+      fSel.value = String(fIdx);
+      populateCadSelect();
+    }
+
+    function populateCadSelect() {
+      const fl = currentFloor();
+      const sel = $("cadSelect");
+      const floorCads = (fl?.cadImages || []).map((c) => c.src);
+      const opts = [`<option value="">-- Nessuna planimetria --</option>`];
+      if (floorCads.length) {
+        opts.push(`<optgroup label="Di questo piano">`);
+        floorCads.forEach((src) => opts.push(`<option value="${src}">${src.replace("/floorplans/", "")}</option>`));
+        opts.push(`</optgroup>`);
+      }
+      opts.push(`<optgroup label="Tutte le planimetrie">`);
+      allCadFiles.forEach((src) => opts.push(`<option value="${src}">${src.replace("/floorplans/", "")}</option>`));
+      opts.push(`</optgroup>`);
+      sel.innerHTML = opts.join("");
+      cad.src = floorCads[0] || "";
+      sel.value = cad.src;
+    }
+
+    function getViewBox() {
+      const fl = currentFloor();
+      const parts = (fl?.viewBox || "0 0 960 520").split(/\s+/).map(Number);
+      return { x: parts[0] || 0, y: parts[1] || 0, w: parts[2] || 960, h: parts[3] || 520 };
+    }
+
+    function fitToView() {
+      const wrap = $("canvasWrap");
+      const vb = getViewBox();
+      const cw = wrap.clientWidth || 900;
+      const ch = wrap.clientHeight || 600;
+      const scale = Math.min((cw - 60) / vb.w, (ch - 80) / vb.h);
+      cam.zoom = Math.max(0.25, Math.min(2.5, scale));
+      cam.x = (cw - vb.w * cam.zoom) / 2;
+      cam.y = (ch - vb.h * cam.zoom) / 2;
+      $("zoomLabel").textContent = Math.round(cam.zoom * 100) + "%";
+    }
+
+    function screenToSvg(clientX, clientY) {
+      const rect = $("editorSvg").getBoundingClientRect();
+      return {
+        x: (clientX - rect.left - cam.x) / cam.zoom,
+        y: (clientY - rect.top - cam.y) / cam.zoom,
+      };
+    }
+
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v !== undefined && v !== null) node.setAttribute(k, String(v));
+      }
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    const SPACE_COLORS = {
+      wc: { fill: "rgba(244,63,94,0.22)", stroke: "#fb7185", text: "#fda4af" },
+      lab: { fill: "rgba(14,165,233,0.22)", stroke: "#38bdf8", text: "#7dd3fc" },
+      study: { fill: "rgba(245,158,11,0.22)", stroke: "#fbbf24", text: "#fde68a" },
+      library: { fill: "rgba(20,184,166,0.22)", stroke: "#2dd4bf", text: "#99f6e4" },
+      meeting: { fill: "rgba(139,92,246,0.25)", stroke: "#a78bfa", text: "#ddd6fe" },
+      bar: { fill: "rgba(249,115,22,0.25)", stroke: "#fb923c", text: "#fed7aa" },
+      archive: { fill: "rgba(59,130,246,0.22)", stroke: "#60a5fa", text: "#bfdbfe" },
+      office: { fill: "rgba(100,116,139,0.24)", stroke: "#94a3b8", text: "#cbd5e1" },
+      service: { fill: "rgba(113,113,122,0.22)", stroke: "#a1a1aa", text: "#d4d4d8" },
+    };
+
+    function renderAll() {
+      renderLists();
+      renderSvg();
+      renderInspector();
+      const fl = currentFloor();
+      const vb = getViewBox();
+      $("vbW").value = vb.w;
+      $("vbH").value = vb.h;
+      $("flSpaces").value = fl?.totalSpaces ?? 0;
+      $("flAule").value = fl?.totalAule ?? 0;
+    }
+
+    function renderLists() {
+      const fl = currentFloor();
+      if (!fl) return;
+      const isSel = (type, index) => selection && selection.type === type && selection.index === index;
+
+      // Rooms
+      const rooms = fl.rooms || [];
+      $("cntRooms").textContent = rooms.length;
+      $("listRooms").innerHTML = rooms.map((r, i) => `
+        <div class="item-row ${isSel("room", i) ? "selected" : ""}" data-type="room" data-idx="${i}">
+          <span class="dot" style="background:#10b981"></span>
+          <span class="item-label">${r.label || r.roomId}</span>
+          <span class="item-tag">${r.path ? "poly" : "rect"}</span>
+        </div>`).join("");
+
+      // Spaces
+      const spaces = fl.spaces || [];
+      $("cntSpaces").textContent = spaces.length;
+      $("listSpaces").innerHTML = spaces.map((s, i) => `
+        <div class="item-row ${isSel("space", i) ? "selected" : ""}" data-type="space" data-idx="${i}">
+          <span class="dot" style="background:${(SPACE_COLORS[s.kind] || SPACE_COLORS.service).stroke}"></span>
+          <span class="item-label">${s.label}</span>
+          <span class="item-tag">${s.kind}</span>
+        </div>`).join("");
+
+      // Corridors
+      const corridors = fl.corridors || [];
+      $("cntCorridors").textContent = corridors.length;
+      $("listCorridors").innerHTML = corridors.map((c, i) => `
+        <div class="item-row ${isSel("corridor", i) ? "selected" : ""}" data-type="corridor" data-idx="${i}">
+          <span class="dot" style="background:#f59e0b"></span>
+          <span class="item-label">${c.label || `Corridoio ${i + 1}`}</span>
+          <span class="item-tag">${c.path ? "poly" : "rect"}</span>
+        </div>`).join("");
+
+      // Viewpoints
+      const vps = fl.viewpoints || [];
+      $("cntViewpoints").textContent = vps.length;
+      $("listViewpoints").innerHTML = vps.map((vp, i) => `
+        <div class="item-row ${isSel("viewpoint", i) ? "selected" : ""}" data-type="viewpoint" data-idx="${i}">
+          <span class="dot" style="background:#06b6d4"></span>
+          <span class="item-label">${vp.caption || `Foto ${i + 1}`}</span>
+          <span class="item-tag">${vp.takenAt || "foto"}</span>
+        </div>`).join("");
+
+      // Zones & Landmarks
+      const zones = fl.zones || [];
+      const lms = fl.landmarks || [];
+      $("cntExtras").textContent = zones.length + lms.length;
+      $("listExtras").innerHTML = [
+        ...zones.map((z, i) => `
+          <div class="item-row ${isSel("zone", i) ? "selected" : ""}" data-type="zone" data-idx="${i}">
+            <span class="dot" style="background:#38bdf8"></span>
+            <span class="item-label">${z.label}</span>
+            <span class="item-tag">zona</span>
+          </div>`),
+        ...lms.map((l, i) => `
+          <div class="item-row ${isSel("landmark", i) ? "selected" : ""}" data-type="landmark" data-idx="${i}">
+            <span class="dot" style="background:#fbbf24"></span>
+            <span class="item-label">${l.label}</span>
+            <span class="item-tag">${l.kind}</span>
+          </div>`),
+      ].join("");
+
+      document.querySelectorAll(".item-row").forEach((row) => {
+        row.onclick = () => {
+          selection = { type: row.dataset.type, index: parseInt(row.dataset.idx, 10) };
+          renderAll();
+        };
+      });
+    }
+
+    function renderSvg() {
+      const svg = $("editorSvg");
+      svg.innerHTML = "";
+      const fl = currentFloor();
+      if (!fl) return;
+      const vb = getViewBox();
+
+      const root = el("g", { transform: `translate(${cam.x}, ${cam.y}) scale(${cam.zoom})` }, svg);
+
+      // Floor background frame
+      el("rect", {
+        x: 0, y: 0, width: vb.w, height: vb.h, rx: 12,
+        fill: "#0f172a", stroke: "#334155", "stroke-width": 1.5,
+      }, root);
+
+      // Grid lines
+      if (showGrid) {
+        const gridG = el("g", { opacity: "0.22", "pointer-events": "none" }, root);
+        for (let x = 20; x < vb.w; x += 20) {
+          el("line", { x1: x, y1: 0, x2: x, y2: vb.h, stroke: x % 100 === 0 ? "#475569" : "#1e293b", "stroke-width": 1 }, gridG);
+        }
+        for (let y = 20; y < vb.h; y += 20) {
+          el("line", { x1: 0, y1: y, x2: vb.w, y2: y, stroke: y % 100 === 0 ? "#475569" : "#1e293b", "stroke-width": 1 }, gridG);
+        }
+      }
+
+      // CAD Tracing Overlay
+      if (cad.src && cad.opacity > 0) {
+        const cx = vb.w / 2 + cad.x;
+        const cy = vb.h / 2 + cad.y;
+        const sc = cad.scale / 100;
+        const imgG = el("g", {
+          opacity: cad.opacity / 100,
+          transform: `translate(${cx}, ${cy}) rotate(${cad.rotate}) scale(${sc}) translate(${-vb.w / 2}, ${-vb.h / 2})`,
+          "pointer-events": "none",
+        }, root);
+        el("image", {
+          href: cad.src, x: 0, y: 0, width: vb.w, height: vb.h, preserveAspectRatio: "xMidYMid meet",
+        }, imgG);
+      }
+
+      // Shell Path or Campus Map Reference Footprints (grass, plazas, roads, parking & buildings)
+      if (bIdx === -1) {
+        const bgG = el("g", { "pointer-events": "none" }, root);
+
+        // Campus green perimeter (erba + area Metro L7 sud-est)
+        el("path", {
+          d: "M 118 14 L 194 42 L 200 76 L 378 96 L 444 150 L 496 242 L 516 254 L 544 236 L 736 256 L 748 312 L 736 364 L 682 356 L 628 468 L 560 526 L 306 520 L 210 510 L 146 392 L 32 308 L 12 204 L 46 130 Z",
+          fill: "#14331d",
+          stroke: "#166534",
+          "stroke-width": 2,
+          "stroke-linejoin": "round",
+        }, bgG);
+
+        // Paved plazas / terraces around buildings
+        [
+          "M 280 384 L 552 384 L 552 450 L 522 450 L 522 496 L 280 496 Z",
+          "M 286 274 L 604 274 L 604 320 L 644 320 L 644 384 L 446 384 L 446 320 L 286 320 Z",
+          "M 290 98 L 402 98 L 402 156 L 438 156 L 438 218 L 290 218 Z",
+          "M 174 68 L 298 68 L 298 154 L 204 154 L 204 188 L 174 188 Z",
+          "M 24 190 L 82 118 L 112 118 L 112 192 L 176 192 L 176 254 L 24 254 Z",
+          "M 696 282 L 740 282 L 740 350 L 696 350 Z",
+        ].forEach((d) => el("path", { d, fill: "rgba(30, 41, 59, 0.72)" }, bgG));
+
+        // Grey parking pads
+        el("polygon", { points: "88,82 126,38 190,48 188,82", fill: "rgba(71, 85, 105, 0.75)" }, bgG);
+        el("polygon", { points: "154,432 184,424 202,494 174,504", fill: "rgba(71, 85, 105, 0.75)" }, bgG);
+        [
+          [210, 72, 120, 22], [330, 140, 38, 36], [274, 218, 18, 62],
+          [314, 316, 36, 24], [358, 316, 46, 24], [614, 274, 44, 36], [206, 494, 194, 24],
+        ].forEach(([x, y, w, h]) => el("rect", { x, y, width: w, height: h, rx: 2, fill: "rgba(71, 85, 105, 0.75)" }, bgG));
+
+        // Giardino delle Camelie border (parcheggio quadrato interno Ed. 6)
+        el("rect", { x: 330, y: 140, width: 38, height: 36, rx: 3, fill: "none", stroke: "#10b981", "stroke-width": 1.4 }, bgG);
+
+        // Main campus ring road, Ed. 6 spurs, inner spurs & Via Vicinale Cupa Cintia
+        const roadsG = el("g", {
+          fill: "none",
+          stroke: "#64748b",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+        }, bgG);
+        el("path", {
+          d: "M 272 522 L 200 478 L 176 346 L 146 270 L 32 256 C 18 250 18 228 24 196 L 62 118 L 136 58 L 236 58 L 368 88 L 434 156 L 478 248 L 624 272 L 690 318 L 664 388 L 622 464 L 552 522 L 316 518 Z",
+          "stroke-width": 11,
+        }, roadsG);
+        el("path", { d: "M 398 118 L 444 118", "stroke-width": 6 }, roadsG);
+        el("path", { d: "M 380 162 L 454 162", "stroke-width": 6 }, roadsG);
+        el("path", { d: "M 308 268 Q 318 224 358 228 Q 414 234 470 220", "stroke-width": 6 }, roadsG);
+        el("path", { d: "M 152 308 L 282 320 L 282 448", "stroke-width": 7.5 }, roadsG);
+        el("path", { d: "M 244 320 Q 248 410 218 456 Q 260 474 286 488", "stroke-width": 5.5 }, roadsG);
+        el("path", { d: "M 282 320 L 424 320", "stroke-width": 6.5 }, roadsG);
+        el("path", { d: "M 122 536 L 414 536", stroke: "#334155", "stroke-width": 16 }, roadsG);
+
+        // Stazione Metro Linea 7
+        const metroG = el("g", { transform: "translate(556, 492)" }, bgG);
+        el("rect", { x: -34, y: -14, width: 68, height: 28, rx: 8, fill: "rgba(30, 41, 59, 0.95)", stroke: "#f43f5e", "stroke-width": 1.5 }, metroG);
+        el("rect", { x: -28, y: -9.5, width: 19, height: 19, rx: 4.5, fill: "#e11d48" }, metroG);
+        const mIcon = el("text", { x: -18.5, y: 4, "text-anchor": "middle", fill: "#ffffff", "font-size": 12, "font-weight": 900 }, metroG);
+        mIcon.textContent = "M";
+        const mLbl = el("text", { x: 11, y: 3.5, "text-anchor": "middle", fill: "#f8fafc", "font-size": 10.5, "font-weight": 800 }, metroG);
+        mLbl.textContent = "Metro";
+
+        // Via Vicinale Cupa Cintia label
+        el("rect", {
+          x: 166, y: 524, width: 206, height: 24, rx: 6,
+          fill: "rgba(15, 23, 42, 0.95)", stroke: "#334155", "stroke-width": 1,
+        }, bgG);
+        const roadTxt = el("text", {
+          x: 269, y: 540, "text-anchor": "middle", fill: "#cbd5e1", "font-size": 11, "font-weight": 700,
+        }, bgG);
+        roadTxt.textContent = "Via Vicinale Cupa Cintia (Ingresso)";
+
+        // Parking icons
+        [[92, 74], [230, 82], [348, 152], [284, 240], [218, 304], [330, 326], [378, 326], [636, 290], [182, 468]].forEach(([px, py]) => {
+          const pg = el("g", { transform: `translate(${px}, ${py})` }, bgG);
+          el("rect", { x: -8.5, y: -8.5, width: 17, height: 17, rx: 3.5, fill: "rgba(30, 64, 175, 0.9)" }, pg);
+          const pt = el("text", { x: 0, y: 3.5, "text-anchor": "middle", fill: "#ffffff", "font-size": 9.5, "font-weight": 800 }, pg);
+          pt.textContent = "P";
+        });
+
+        // Buildings
+        CAMPUS_SHAPES.forEach((cs) => {
+          el("path", {
+            d: cs.path,
+            fill: cs.color,
+            "fill-opacity": "0.55",
+            stroke: "#ffffff",
+            "stroke-opacity": "0.85",
+            "stroke-width": 1.6,
+            "stroke-linejoin": "round",
+          }, bgG);
+          const t = el("text", {
+            x: cs.x, y: cs.y, "text-anchor": "middle", fill: "#ffffff", "font-size": 11, "font-weight": 800,
+          }, bgG);
+          t.textContent = cs.id;
+        });
+      } else if (fl.shellPath) {
+        const isShellSel = selection?.type === "shell";
+        const sh = el("path", {
+          d: fl.shellPath,
+          fill: "rgba(30,41,59,0.45)",
+          stroke: isShellSel ? "#f59e0b" : "#475569",
+          "stroke-width": isShellSel ? 3 : 2,
+          "stroke-linejoin": "round",
+          class: isShellSel ? "svg-selectable" : "",
+        }, root);
+        if (isShellSel) {
+          sh.onmousedown = (e) => startMove(e, "shell", 0);
+        }
+      }
+
+      // Zones
+      (fl.zones || []).forEach((z, i) => {
+        const sel = selection?.type === "zone" && selection.index === i;
+        const g = el("g", { class: "svg-selectable" }, root);
+        el("rect", {
+          x: z.x, y: z.y, width: z.w, height: z.h, rx: 10,
+          fill: "rgba(56,189,248,0.06)",
+          stroke: sel ? "#ffffff" : "#38bdf8",
+          "stroke-width": sel ? 2.5 : 1.5,
+          "stroke-dasharray": "6 4",
+        }, g);
+        const t = el("text", {
+          x: z.x + 10, y: z.y + 16, fill: "#7dd3fc", "font-size": 10, "font-weight": 800, "pointer-events": "none",
+        }, g);
+        t.textContent = z.label;
+        g.onmousedown = (e) => startMove(e, "zone", i);
+      });
+
+      // Corridors
+      (fl.corridors || []).forEach((c, i) => {
+        const sel = selection?.type === "corridor" && selection.index === i;
+        const g = el("g", { class: "svg-selectable" }, root);
+        if (c.path) {
+          el("path", {
+            d: c.path,
+            fill: "rgba(245,158,11,0.16)",
+            stroke: sel ? "#ffffff" : "rgba(245,158,11,0.55)",
+            "stroke-width": sel ? 2.5 : 1.2,
+          }, g);
+        } else {
+          el("rect", {
+            x: c.x || 0, y: c.y || 0, width: c.w || 60, height: c.h || 24, rx: 4,
+            fill: "rgba(245,158,11,0.16)",
+            stroke: sel ? "#ffffff" : "rgba(245,158,11,0.55)",
+            "stroke-width": sel ? 2.5 : 1.2,
+          }, g);
+        }
+        if (c.label) {
+          const lx = c.labelX ?? ((c.x || 0) + (c.w || 0) / 2);
+          const ly = c.labelY ?? ((c.y || 0) + (c.h || 0) / 2 + 4);
+          const t = el("text", {
+            x: lx, y: ly, "text-anchor": "middle", fill: "#fcd34d", "font-size": 10, "font-weight": 600, "pointer-events": "none",
+          }, g);
+          t.textContent = c.label;
+        }
+        g.onmousedown = (e) => startMove(e, "corridor", i);
+      });
+
+      // Spaces
+      (fl.spaces || []).forEach((sp, i) => {
+        const sel = selection?.type === "space" && selection.index === i;
+        const col = SPACE_COLORS[sp.kind] || SPACE_COLORS.service;
+        const g = el("g", { class: "svg-selectable" }, root);
+        if (sp.path) {
+          el("path", {
+            d: sp.path, fill: col.fill, stroke: sel ? "#ffffff" : col.stroke, "stroke-width": sel ? 2.8 : 1.5,
+          }, g);
+        } else {
+          el("rect", {
+            x: sp.x || 0, y: sp.y || 0, width: sp.w || 60, height: sp.h || 40, rx: 6,
+            fill: col.fill, stroke: sel ? "#ffffff" : col.stroke, "stroke-width": sel ? 2.8 : 1.5,
+          }, g);
+        }
+        const lx = sp.labelX ?? ((sp.x || 0) + (sp.w || 0) / 2);
+        const ly = sp.labelY ?? ((sp.y || 0) + (sp.h || 0) / 2 + 4);
+        const t = el("text", {
+          x: lx, y: ly, "text-anchor": "middle", fill: col.text, "font-size": 11, "font-weight": 700, "pointer-events": "none",
+        }, g);
+        t.textContent = sp.label;
+        g.onmousedown = (e) => startMove(e, "space", i);
+      });
+
+      // Rooms (Aule)
+      (fl.rooms || []).forEach((rm, i) => {
+        const sel = selection?.type === "room" && selection.index === i;
+        const g = el("g", { class: "svg-selectable" }, root);
+        if (rm.path) {
+          el("path", {
+            d: rm.path, fill: "rgba(16,185,129,0.25)", stroke: sel ? "#ffffff" : "#10b981", "stroke-width": sel ? 3 : 1.8,
+          }, g);
+        } else {
+          el("rect", {
+            x: rm.x || 0, y: rm.y || 0, width: rm.w || 70, height: rm.h || 50, rx: 7,
+            fill: "rgba(16,185,129,0.25)", stroke: sel ? "#ffffff" : "#10b981", "stroke-width": sel ? 3 : 1.8,
+          }, g);
+        }
+        const lx = rm.labelX ?? ((rm.x || 0) + (rm.w || 0) / 2);
+        const ly = rm.labelY ?? ((rm.y || 0) + (rm.h || 0) / 2 + 4);
+        const t = el("text", {
+          x: lx, y: ly, "text-anchor": "middle", fill: "#ecfdf5", "font-size": 12, "font-weight": 800, "pointer-events": "none",
+        }, g);
+        t.textContent = rm.label || rm.roomId;
+        g.onmousedown = (e) => startMove(e, "room", i);
+      });
+
+      // Landmarks
+      (fl.landmarks || []).forEach((lm, i) => {
+        const sel = selection?.type === "landmark" && selection.index === i;
+        const g = el("g", { transform: `translate(${lm.x}, ${lm.y})`, class: "svg-selectable" }, root);
+        el("circle", {
+          r: 12, fill: "rgba(245,158,11,0.28)", stroke: sel ? "#ffffff" : "#f59e0b", "stroke-width": sel ? 2.5 : 1.5,
+        }, g);
+        if (lm.kind === "stairs") {
+          el("path", {
+            d: "M -5 5 L -5 2 L -2 2 L -2 -1 L 1 -1 L 1 -4 L 5 -4",
+            fill: "none", stroke: "#fde68a", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round",
+          }, g);
+        } else {
+          const t = el("text", { y: 4, "text-anchor": "middle", fill: "#fde68a", "font-size": 9, "font-weight": 800 }, g);
+          t.textContent = lm.label.slice(0, 3);
+        }
+        g.onmousedown = (e) => startMove(e, "landmark", i);
+      });
+
+      // Viewpoints (Eye pins)
+      (fl.viewpoints || []).forEach((vp, i) => {
+        const sel = selection?.type === "viewpoint" && selection.index === i;
+        const g = el("g", { transform: `translate(${vp.x}, ${vp.y})`, class: "svg-selectable" }, root);
+        el("circle", {
+          r: 11,
+          fill: sel ? "#0891b2" : "#0e7490",
+          stroke: sel ? "#ffffff" : "#67e8f9",
+          "stroke-width": sel ? 2.5 : 1.5,
+        }, g);
+        // Eye icon
+        el("path", { d: "M -6 0 Q 0 -4.8 6 0 Q 0 4.8 -6 0 Z", fill: "none", stroke: "#ffffff", "stroke-width": 1.4, "stroke-linejoin": "round", "pointer-events": "none" }, g);
+        el("circle", { cx: 0, cy: 0, r: 2, fill: "#ffffff", "pointer-events": "none" }, g);
+        g.onmousedown = (e) => startMove(e, "viewpoint", i);
+      });
+
+      // Selection Handles Overlay
+      renderHandles(root);
+    }
+
+    function renderHandles(root) {
+      const item = getSelectedItem();
+      if (!item || !selection) return;
+      const g = el("g", {}, root);
+
+      if (selection.type === "viewpoint") return;
+
+      // 1) Rectangle resize handles
+      if (item.x !== undefined && item.w !== undefined && !item.path && selection.type !== "landmark") {
+        const { x, y, w, h } = item;
+        const handles = [
+          ["nw", x, y], ["n", x + w / 2, y], ["ne", x + w, y],
+          ["e", x + w, y + h / 2], ["se", x + w, y + h],
+          ["s", x + w / 2, y + h], ["sw", x, y + h], ["w", x, y + h / 2],
+        ];
+        handles.forEach(([dir, hx, hy]) => {
+          const r = el("rect", {
+            x: hx - 4.5, y: hy - 4.5, width: 9, height: 9, rx: 2, class: "handle-rect",
+            style: `cursor:${dir}-resize`,
+          }, g);
+          r.onmousedown = (e) => startResize(e, dir);
+        });
+      }
+
+      // 2) Polygon vertex handles (rooms, spaces, corridors, shell)
+      const pathStr = selection.type === "shell" ? currentFloor().shellPath : item.path;
+      if (pathStr) {
+        const { pts, hasArc } = parsePathPoints(pathStr);
+        if (!hasArc && pts.length >= 2) {
+          // Edge double-click to insert a vertex
+          for (let i = 0; i < pts.length; i++) {
+            const a = pts[i], b = pts[(i + 1) % pts.length];
+            const edge = el("line", {
+              x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+              stroke: "rgba(245,158,11,0.35)", "stroke-width": 7, style: "cursor:copy",
+            }, g);
+            edge.ondblclick = (e) => {
+              e.stopPropagation();
+              pushUndo();
+              const pt = screenToSvg(e.clientX, e.clientY);
+              pts.splice(i + 1, 0, { cmd: "L", x: snap(pt.x), y: snap(pt.y) });
+              setSelectedPath(pointsToPath(pts));
+              renderAll();
+            };
+          }
+          // Draggable vertices
+          pts.forEach((p, idx) => {
+            const c = el("circle", { cx: p.x, cy: p.y, r: 5, class: "handle-vertex" }, g);
+            c.onmousedown = (e) => {
+              if (e.button === 2) return;
+              e.stopPropagation();
+              pushUndo();
+              drag = { mode: "vertex", idx, pts: pts.map((q) => ({ ...q })) };
+            };
+            c.oncontextmenu = (e) => {
+              e.preventDefault(); e.stopPropagation();
+              if (pts.length <= 3) { toast("Un poligono deve avere almeno 3 vertici", "err"); return; }
+              pushUndo();
+              pts.splice(idx, 1);
+              setSelectedPath(pointsToPath(pts));
+              renderAll();
+            };
+          });
+        }
+        // Label handle for path items
+        if (selection.type !== "shell" && item.labelX !== undefined && item.labelY !== undefined) {
+          const lc = el("circle", { cx: item.labelX, cy: item.labelY, r: 4.5, class: "handle-label" }, g);
+          lc.onmousedown = (e) => {
+            e.stopPropagation();
+            pushUndo();
+            drag = { mode: "label" };
+          };
+        }
+      }
+    }
+
+    function setSelectedPath(newPath) {
+      const fl = currentFloor();
+      if (selection.type === "shell") {
+        fl.shellPath = newPath;
+      } else {
+        getSelectedItem().path = newPath;
+      }
+    }
+
+    // ---- MOUSE INTERACTIONS ----
+    function startMove(e, type, index) {
+      if (spacePressed || e.button === 1) return;
+      e.stopPropagation();
+      selection = { type, index };
+      const item = getSelectedItem();
+      const pt = screenToSvg(e.clientX, e.clientY);
+      pushUndo();
+      drag = {
+        mode: "move",
+        startX: pt.x, startY: pt.y,
+        orig: JSON.parse(JSON.stringify(selection.type === "shell" ? { shellPath: currentFloor().shellPath } : item)),
+      };
+      renderAll();
+    }
+
+    function startResize(e, dir) {
+      e.stopPropagation();
+      const item = getSelectedItem();
+      const pt = screenToSvg(e.clientX, e.clientY);
+      pushUndo();
+      drag = { mode: "resize", dir, startX: pt.x, startY: pt.y, orig: { x: item.x, y: item.y, w: item.w, h: item.h } };
+    }
+
+    $("editorSvg").onmousedown = (e) => {
+      if (spacePressed || e.button === 1) {
+        drag = { mode: "pan", startX: e.clientX, startY: e.clientY, origX: cam.x, origY: cam.y };
+        return;
+      }
+      if (e.target === $("editorSvg") || e.target.tagName === "rect" && !e.target.closest(".svg-selectable")) {
+        selection = null;
+        renderAll();
+      }
+    };
+
+    window.onmousemove = (e) => {
+      const pt = screenToSvg(e.clientX, e.clientY);
+      $("coordsHud").textContent = `x: ${Math.round(pt.x)}, y: ${Math.round(pt.y)}`;
+      if (!drag) return;
+
+      if (drag.mode === "pan") {
+        cam.x = drag.origX + (e.clientX - drag.startX);
+        cam.y = drag.origY + (e.clientY - drag.startY);
+        renderSvg();
+        return;
+      }
+
+      const item = getSelectedItem();
+      if (!item) return;
+
+      if (drag.mode === "move") {
+        const dx = snap(pt.x - drag.startX);
+        const dy = snap(pt.y - drag.startY);
+        if (selection.type === "shell") {
+          currentFloor().shellPath = translatePath(drag.orig.shellPath, dx, dy);
+        } else if (item.path) {
+          item.path = translatePath(drag.orig.path, dx, dy);
+          if (drag.orig.labelX !== undefined) item.labelX = drag.orig.labelX + dx;
+          if (drag.orig.labelY !== undefined) item.labelY = drag.orig.labelY + dy;
+        } else {
+          item.x = drag.orig.x + dx;
+          item.y = drag.orig.y + dy;
+          if (drag.orig.labelX !== undefined) item.labelX = drag.orig.labelX + dx;
+          if (drag.orig.labelY !== undefined) item.labelY = drag.orig.labelY + dy;
+        }
+        renderSvg();
+        renderInspector();
+      } else if (drag.mode === "resize") {
+        const dx = snap(pt.x - drag.startX);
+        const dy = snap(pt.y - drag.startY);
+        let { x, y, w, h } = drag.orig;
+        if (drag.dir.includes("e")) w = Math.max(12, w + dx);
+        if (drag.dir.includes("s")) h = Math.max(12, h + dy);
+        if (drag.dir.includes("w")) { const nw = Math.max(12, w - dx); x = x + (w - nw); w = nw; }
+        if (drag.dir.includes("n")) { const nh = Math.max(12, h - dy); y = y + (h - nh); h = nh; }
+        item.x = x; item.y = y; item.w = w; item.h = h;
+        renderSvg();
+        renderInspector();
+      } else if (drag.mode === "vertex") {
+        drag.pts[drag.idx].x = snap(pt.x);
+        drag.pts[drag.idx].y = snap(pt.y);
+        setSelectedPath(pointsToPath(drag.pts));
+        renderSvg();
+        renderInspector();
+      } else if (drag.mode === "label") {
+        item.labelX = snap(pt.x);
+        item.labelY = snap(pt.y);
+        renderSvg();
+        renderInspector();
+      } else if (drag.mode === "angle") {
+        const deg = Math.round((Math.atan2(pt.y - item.y, pt.x - item.x) * 180) / Math.PI);
+        item.angle = (deg + 360) % 360;
+        renderSvg();
+        renderInspector();
+      }
+    };
+
+    window.onmouseup = () => { drag = null; };
+
+    $("canvasWrap").onwheel = (e) => {
+      e.preventDefault();
+      const rect = $("editorSvg").getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const newZoom = Math.max(0.2, Math.min(4, cam.zoom * factor));
+      cam.x = mx - (mx - cam.x) * (newZoom / cam.zoom);
+      cam.y = my - (my - cam.y) * (newZoom / cam.zoom);
+      cam.zoom = newZoom;
+      $("zoomLabel").textContent = Math.round(cam.zoom * 100) + "%";
+      renderSvg();
+    };
+
+    // ---- INSPECTOR ----
+    function renderInspector() {
+      const box = $("inspectorBody");
+      const item = getSelectedItem();
+      if (!item || !selection) {
+        box.innerHTML = `<div style="color:var(--muted)">Clicca un elemento sulla mappa o nella lista a sinistra per modificarlo.</div>`;
+        return;
+      }
+
+      if (selection.type === "shell") {
+        box.innerHTML = `
+          <div class="field">
+            <label>SVG shellPath (guscio esterno edificio)</label>
+            <textarea id="inpShell" rows="4">${currentFloor().shellPath || ""}</textarea>
+          </div>
+          <div style="font-size:11px;color:var(--muted)">Puoi anche trascinare i vertici arancioni direttamente sulla mappa.</div>
+        `;
+        $("inpShell").onchange = (e) => { pushUndo(); currentFloor().shellPath = e.target.value; renderSvg(); };
+        return;
+      }
+
+      if (selection.type === "viewpoint") {
+        const dtVal = (item.takenAt || "").replace(" ", "T");
+        const isFullDt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(dtVal);
+        const inputVal = isFullDt ? dtVal.slice(0, 16) : (dtVal.length === 10 ? `${dtVal}T12:00` : "");
+        box.innerHTML = `
+          <img src="${item.src}" class="vp-preview" alt="Anteprima" />
+          <div class="field"><label>Didascalia (opzionale)</label><input type="text" id="vpCap" value="${item.caption || ""}" placeholder="es. Corridoio verso G3" /></div>
+          <div class="field"><label>Data e ora scatto (da EXIF)</label><input type="datetime-local" id="vpDate" value="${inputVal}" /></div>
+          <div class="row2">
+            <div class="field"><label>X</label><input type="number" id="vpX" value="${item.x}" /></div>
+            <div class="field"><label>Y</label><input type="number" id="vpY" value="${item.y}" /></div>
+          </div>
+        `;
+        $("vpCap").onchange = (e) => { pushUndo(); item.caption = e.target.value; renderLists(); };
+        $("vpDate").onchange = (e) => { pushUndo(); item.takenAt = e.target.value.replace("T", " "); renderLists(); };
+        $("vpX").onchange = (e) => { pushUndo(); item.x = Number(e.target.value); renderSvg(); };
+        $("vpY").onchange = (e) => { pushUndo(); item.y = Number(e.target.value); renderSvg(); };
+        return;
+      }
+
+      let html = "";
+      if (selection.type === "room") {
+        html += `<div class="row2">
+          <div class="field"><label>ID Aula (es. T5)</label><input type="text" id="fRoomId" value="${item.roomId || ""}" /></div>
+          <div class="field"><label>Etichetta</label><input type="text" id="fLabel" value="${item.label || ""}" /></div>
+        </div>`;
+      } else {
+        html += `<div class="field"><label>Etichetta</label><input type="text" id="fLabel" value="${item.label || ""}" /></div>`;
+      }
+
+      if (selection.type === "space") {
+        const kinds = ["wc", "lab", "study", "library", "meeting", "bar", "archive", "office", "service"];
+        html += `<div class="row2">
+          <div class="field"><label>Tipo</label>
+            <select id="fKind">${kinds.map((k) => `<option value="${k}" ${item.kind === k ? "selected" : ""}>${k}</option>`).join("")}</select>
+          </div>
+          <div class="field"><label>ID</label><input type="text" id="fId" value="${item.id || ""}" /></div>
+        </div>
+        <div class="field"><label>Descrizione / Categoria</label><input type="text" id="fCat" value="${item.category || ""}" /></div>`;
+      }
+
+      if (selection.type === "zone") {
+        const cols = ["amber", "sky", "emerald", "fuchsia"];
+        html += `<div class="row2">
+          <div class="field"><label>Colore</label>
+            <select id="fColor">${cols.map((c) => `<option value="${c}" ${item.color === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+          </div>
+          <div class="field"><label>Sottotitolo</label><input type="text" id="fSub" value="${item.sublabel || ""}" /></div>
+        </div>`;
+      }
+
+      if (selection.type === "landmark") {
+        html += `<div class="row2">
+          <div class="field"><label>X</label><input type="number" id="fX" value="${item.x}" /></div>
+          <div class="field"><label>Y</label><input type="number" id="fY" value="${item.y}" /></div>
+        </div>`;
+      } else if (item.path) {
+        html += `
+          <div class="row2">
+            <div class="field"><label>Label X</label><input type="number" id="fLX" value="${item.labelX ?? 0}" /></div>
+            <div class="field"><label>Label Y</label><input type="number" id="fLY" value="${item.labelY ?? 0}" /></div>
+          </div>
+          <div class="field"><label>SVG path</label><textarea id="fPath" rows="3">${item.path}</textarea></div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button class="sm" id="btnRot90">↻ Ruota 90°</button>
+            <button class="sm" id="btnFlipH">⇄ Specchia H</button>
+            <button class="sm" id="btnFlipV">⇅ Specchia V</button>
+          </div>`;
+      } else {
+        html += `
+          <div class="row4">
+            <div class="field"><label>X</label><input type="number" id="fX" value="${item.x ?? 0}" /></div>
+            <div class="field"><label>Y</label><input type="number" id="fY" value="${item.y ?? 0}" /></div>
+            <div class="field"><label>W</label><input type="number" id="fW" value="${item.w ?? 60}" /></div>
+            <div class="field"><label>H</label><input type="number" id="fH" value="${item.h ?? 40}" /></div>
+          </div>
+          ${selection.type !== "zone" ? `<button class="sm" id="btnToPoly">⬠ Converti in poligono (vertici liberi)</button>` : ""}`;
+      }
+
+      box.innerHTML = html;
+
+      const bind = (id, fn) => { const n = $(id); if (n) n.onchange = (e) => { pushUndo(); fn(e.target.value); renderAll(); }; };
+      bind("fLabel", (v) => { item.label = v; });
+      bind("fRoomId", (v) => { item.roomId = v; });
+      bind("fKind", (v) => { item.kind = v; });
+      bind("fId", (v) => { item.id = v; });
+      bind("fCat", (v) => { item.category = v; });
+      bind("fColor", (v) => { item.color = v; });
+      bind("fSub", (v) => { item.sublabel = v; });
+      bind("fX", (v) => { item.x = Number(v); });
+      bind("fY", (v) => { item.y = Number(v); });
+      bind("fW", (v) => { item.w = Math.max(8, Number(v)); });
+      bind("fH", (v) => { item.h = Math.max(8, Number(v)); });
+      bind("fLX", (v) => { item.labelX = Number(v); });
+      bind("fLY", (v) => { item.labelY = Number(v); });
+      bind("fPath", (v) => { item.path = v; });
+
+      if ($("btnToPoly")) {
+        $("btnToPoly").onclick = () => {
+          pushUndo();
+          const { x, y, w, h } = item;
+          item.path = `M ${x} ${y} L ${x + w} ${y} L ${x + w} ${y + h} L ${x} ${y + h} Z`;
+          item.labelX = Math.round(x + w / 2);
+          item.labelY = Math.round(y + h / 2 + 4);
+          delete item.x; delete item.y; delete item.w; delete item.h;
+          renderAll();
+        };
+      }
+      if ($("btnRot90")) {
+        $("btnRot90").onclick = () => {
+          pushUndo();
+          const res = transformPath(item.path, (x, y, cx, cy) => [cx - (y - cy), cy + (x - cx)]);
+          item.path = res.path;
+          renderAll();
+        };
+      }
+      if ($("btnFlipH")) {
+        $("btnFlipH").onclick = () => {
+          pushUndo();
+          const res = transformPath(item.path, (x, y, cx) => [2 * cx - x, y]);
+          item.path = res.path;
+          renderAll();
+        };
+      }
+      if ($("btnFlipV")) {
+        $("btnFlipV").onclick = () => {
+          pushUndo();
+          const res = transformPath(item.path, (x, y, cx, cy) => [x, 2 * cy - y]);
+          item.path = res.path;
+          renderAll();
+        };
+      }
+    }
+
+    // ---- ADD / DUPLICATE / DELETE / UNDO ----
+    $("addRoom").onclick = () => {
+      const fl = currentFloor(); pushUndo();
+      fl.rooms = fl.rooms || [];
+      fl.rooms.push({ roomId: "NUOVA", label: "NUOVA", x: 100, y: 100, w: 90, h: 70 });
+      selection = { type: "room", index: fl.rooms.length - 1 };
+      renderAll();
+    };
+    $("addSpace").onclick = () => {
+      const fl = currentFloor(); pushUndo();
+      fl.spaces = fl.spaces || [];
+      fl.spaces.push({ id: `sp-${Date.now()}`, label: "WC", category: "Servizi igienici", kind: "wc", x: 120, y: 120, w: 60, h: 50 });
+      selection = { type: "space", index: fl.spaces.length - 1 };
+      renderAll();
+    };
+    $("addCorridor").onclick = () => {
+      const fl = currentFloor(); pushUndo();
+      fl.corridors = fl.corridors || [];
+      fl.corridors.push({ path: "M 100 180 L 360 180 L 360 210 L 100 210 Z", label: "Corridoio", labelX: 230, labelY: 199 });
+      selection = { type: "corridor", index: fl.corridors.length - 1 };
+      renderAll();
+    };
+    $("addStairs").onclick = () => {
+      const fl = currentFloor(); pushUndo();
+      fl.landmarks = fl.landmarks || [];
+      fl.landmarks.push({ x: 180, y: 180, label: "Scale", kind: "stairs" });
+      selection = { type: "landmark", index: fl.landmarks.length - 1 };
+      renderAll();
+    };
+    $("addZone").onclick = () => {
+      const fl = currentFloor(); pushUndo();
+      fl.zones = fl.zones || [];
+      fl.zones.push({ id: `z-${Date.now()}`, label: "SETTORE", sublabel: "", color: "sky", x: 40, y: 40, w: 260, h: 200 });
+      selection = { type: "zone", index: fl.zones.length - 1 };
+      renderAll();
+    };
+    $("editShell").onclick = () => {
+      selection = { type: "shell", index: 0 };
+      renderAll();
+    };
+
+    // ---- VIEWPOINT UPLOAD (BUTTON + DRAG & DROP ON CANVAS) ----
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadViewpointFiles(files, dropPt = null) {
+      const fl = currentFloor();
+      if (!fl || !files.length) return;
+      const vb = getViewBox();
+      let offset = 0;
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) continue;
+        toast(`⏳ Caricamento ${file.name}...`, "ok", 2500);
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          const res = await fetch("/api/upload-viewpoint", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              filename: file.name,
+              dataUrl,
+              lastModifiedMs: file.lastModified || 0,
+              floorId: fl.id,
+            }),
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) {
+            toast("Errore upload foto: " + (json.error || res.status), "err", 4500);
+            continue;
+          }
+          pushUndo();
+          fl.viewpoints = fl.viewpoints || [];
+          const px = dropPt ? snap(dropPt.x + offset) : Math.round(vb.w / 2 + offset);
+          const py = dropPt ? snap(dropPt.y + offset) : Math.round(vb.h / 2 + offset);
+          fl.viewpoints.push({
+            id: `vp-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            x: px,
+            y: py,
+            angle: 0,
+            src: json.src,
+            takenAt: json.takenAt,
+            caption: "",
+          });
+          selection = { type: "viewpoint", index: fl.viewpoints.length - 1 };
+          offset += 24;
+          renderAll();
+          toast(`📷 Aggiunta (${json.sizeKb} KB · ${json.takenAt})`, "ok", 3000);
+        } catch (err) {
+          toast("Errore foto: " + err, "err", 4500);
+        }
+      }
+    }
+
+    $("addViewpoint").onclick = () => { $("vpFileInput").value = ""; $("vpFileInput").click(); };
+    $("vpFileInput").onchange = (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length) uploadViewpointFiles(files, null);
+    };
+
+    const cw = $("canvasWrap");
+    cw.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      cw.classList.add("drag-over");
+    });
+    cw.addEventListener("dragleave", () => cw.classList.remove("drag-over"));
+    cw.addEventListener("drop", (e) => {
+      e.preventDefault();
+      cw.classList.remove("drag-over");
+      const files = Array.from(e.dataTransfer?.files || []).filter((f) => f.type.startsWith("image/"));
+      if (files.length) {
+        const pt = screenToSvg(e.clientX, e.clientY);
+        uploadViewpointFiles(files, pt);
+      }
+    });
+
+    function duplicateSelected() {
+      const item = getSelectedItem();
+      if (!item || !selection || selection.type === "shell") return;
+      const fl = currentFloor(); pushUndo();
+      const copy = JSON.parse(JSON.stringify(item));
+      if (copy.id) copy.id = copy.id + "-copy";
+      if (copy.path) {
+        copy.path = translatePath(copy.path, 20, 20);
+        if (copy.labelX !== undefined) copy.labelX += 20;
+        if (copy.labelY !== undefined) copy.labelY += 20;
+      } else {
+        copy.x = (copy.x || 0) + 20;
+        copy.y = (copy.y || 0) + 20;
+      }
+      const arrMap = { room: "rooms", space: "spaces", corridor: "corridors", zone: "zones", landmark: "landmarks", viewpoint: "viewpoints" };
+      const arr = fl[arrMap[selection.type]];
+      arr.push(copy);
+      selection = { type: selection.type, index: arr.length - 1 };
+      renderAll();
+    }
+
+    function deleteSelected() {
+      if (!selection || selection.type === "shell") return;
+      const fl = currentFloor(); pushUndo();
+      const arrMap = { room: "rooms", space: "spaces", corridor: "corridors", zone: "zones", landmark: "landmarks", viewpoint: "viewpoints" };
+      const [removed] = fl[arrMap[selection.type]].splice(selection.index, 1);
+      if (selection.type === "viewpoint" && removed?.src) {
+        fetch("/api/delete-viewpoint", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ src: removed.src }),
+        }).catch(() => {});
+      }
+      selection = null;
+      renderAll();
+    }
+
+    function doUndo() {
+      if (!undoStack.length) return;
+      redoStack.push(JSON.stringify(currentFloor()));
+      const restored = JSON.parse(undoStack.pop());
+      if (bIdx === -1) {
+        campusFloorProxy = restored;
+        campusViewpoints = campusFloorProxy.viewpoints || [];
+      } else {
+        buildings[bIdx].floors[fIdx] = restored;
+      }
+      selection = null;
+      renderAll();
+    }
+
+    function doRedo() {
+      if (!redoStack.length) return;
+      undoStack.push(JSON.stringify(currentFloor()));
+      const restored = JSON.parse(redoStack.pop());
+      if (bIdx === -1) {
+        campusFloorProxy = restored;
+        campusViewpoints = campusFloorProxy.viewpoints || [];
+      } else {
+        buildings[bIdx].floors[fIdx] = restored;
+      }
+      selection = null;
+      renderAll();
+    }
+
+    $("btnUndo").onclick = doUndo;
+    $("btnRedo").onclick = doRedo;
+    $("btnDuplicate").onclick = duplicateSelected;
+    $("btnDelete").onclick = deleteSelected;
+
+    // Floor settings
+    const updateVb = () => {
+      pushUndo();
+      const w = Math.max(200, Number($("vbW").value) || 960);
+      const h = Math.max(200, Number($("vbH").value) || 520);
+      currentFloor().viewBox = `0 0 ${w} ${h}`;
+      renderSvg();
+    };
+    $("vbW").onchange = updateVb;
+    $("vbH").onchange = updateVb;
+    $("flSpaces").onchange = (e) => { pushUndo(); currentFloor().totalSpaces = Number(e.target.value) || 0; };
+    $("flAule").onchange = (e) => { pushUndo(); currentFloor().totalAule = Number(e.target.value) || 0; };
+
+    // HUD controls
+    $("btnZoomIn").onclick = () => { cam.zoom = Math.min(4, cam.zoom * 1.15); $("zoomLabel").textContent = Math.round(cam.zoom * 100) + "%"; renderSvg(); };
+    $("btnZoomOut").onclick = () => { cam.zoom = Math.max(0.2, cam.zoom / 1.15); $("zoomLabel").textContent = Math.round(cam.zoom * 100) + "%"; renderSvg(); };
+    $("btnZoomFit").onclick = () => { fitToView(); renderSvg(); };
+    $("snapSelect").onchange = (e) => { snapSize = Number(e.target.value); };
+    $("chkGrid").onchange = (e) => { showGrid = e.target.checked; renderSvg(); };
+
+    // CAD Overlay controls
+    $("cadSelect").onchange = (e) => {
+      cad.src = e.target.value;
+      if (cad.src && cad.opacity === 0) { cad.opacity = 45; $("cadOpacity").value = 45; $("cadOpacityVal").textContent = "45%"; }
+      renderSvg();
+    };
+    $("cadOpacity").oninput = (e) => { cad.opacity = Number(e.target.value); $("cadOpacityVal").textContent = cad.opacity + "%"; renderSvg(); };
+    $("cadScale").oninput = (e) => { cad.scale = Number(e.target.value); $("cadScaleVal").textContent = cad.scale + "%"; renderSvg(); };
+    $("cadRotate").oninput = (e) => { cad.rotate = Number(e.target.value); $("cadRotateVal").textContent = cad.rotate + "°"; renderSvg(); };
+    $("cadX").oninput = (e) => { cad.x = Number(e.target.value) || 0; renderSvg(); };
+    $("cadY").oninput = (e) => { cad.y = Number(e.target.value) || 0; renderSvg(); };
+    document.querySelectorAll("[data-cad-rot]").forEach((btn) => {
+      btn.onclick = () => {
+        cad.rotate = Number(btn.dataset.cadRot);
+        $("cadRotate").value = cad.rotate;
+        $("cadRotateVal").textContent = cad.rotate + "°";
+        renderSvg();
+      };
+    });
+    $("cadReset").onclick = () => {
+      cad.scale = 100; cad.rotate = 0; cad.x = 0; cad.y = 0;
+      $("cadScale").value = 100; $("cadScaleVal").textContent = "100%";
+      $("cadRotate").value = 0; $("cadRotateVal").textContent = "0°";
+      $("cadX").value = 0; $("cadY").value = 0;
+      renderSvg();
+    };
+
+    // ---- SAVE & PUBLISH ----
+    async function saveToDisk() {
+      const res = await fetch("/api/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ buildings, campusViewpoints: campusFloorProxy.viewpoints || [] }),
+      });
+      const json = await res.json();
+      if (res.ok && json.ok) {
+        setDirty(false);
+        toast("✓ Salvato in data/msa_buildings.json e campus_viewpoints.json", "ok");
+        return true;
+      }
+      toast("Errore salvataggio: " + (json.error || res.status), "err", 5000);
+      return false;
+    }
+
+    $("btnSave").onclick = saveToDisk;
+
+    $("btnPublish").onclick = async () => {
+      if (!confirm("Salvare le modifiche, fare squash a 1 commit (Gemini-4-Neon) e pubblicare subito su GitHub Pages?")) return;
+      const btn = $("btnPublish");
+      btn.disabled = true;
+      btn.textContent = "⏳ Pubblicazione...";
+      try {
+        const res = await fetch("/api/publish", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ buildings, campusViewpoints: campusFloorProxy.viewpoints || [] }),
+        });
+        const json = await res.json();
+        if (res.ok && json.ok) {
+          setDirty(false);
+          toast("🚀 " + json.message, "ok", 6000);
+        } else {
+          toast("Errore publish: " + (json.error || "vedi console"), "err", 7000);
+          console.error(json.logs || json);
+        }
+      } catch (err) {
+        toast("Errore rete: " + err, "err", 5000);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🚀 Salva & Pubblica";
+      }
+    };
+
+    // ---- KEYBOARD SHORTCUTS ----
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+        spacePressed = true;
+        $("editorSvg").style.cursor = "grab";
+        e.preventDefault();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveToDisk(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); doUndo(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); doRedo(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") { e.preventDefault(); duplicateSelected(); return; }
+
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); deleteSelected(); return; }
+
+      const step = e.shiftKey ? 10 : 2;
+      let dx = 0, dy = 0;
+      if (e.key === "ArrowLeft") dx = -step;
+      if (e.key === "ArrowRight") dx = step;
+      if (e.key === "ArrowUp") dy = -step;
+      if (e.key === "ArrowDown") dy = step;
+      if ((dx || dy) && selection) {
+        e.preventDefault();
+        const item = getSelectedItem();
+        if (!item) return;
+        pushUndo();
+        if (selection.type === "shell") {
+          currentFloor().shellPath = translatePath(currentFloor().shellPath, dx, dy);
+        } else if (item.path) {
+          item.path = translatePath(item.path, dx, dy);
+          if (item.labelX !== undefined) item.labelX += dx;
+          if (item.labelY !== undefined) item.labelY += dy;
+        } else {
+          item.x = (item.x || 0) + dx;
+          item.y = (item.y || 0) + dy;
+        }
+        renderSvg();
+        renderInspector();
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.code === "Space") {
+        spacePressed = false;
+        $("editorSvg").style.cursor = "default";
+      }
+    });
+
+    window.addEventListener("resize", () => { fitToView(); renderSvg(); });
+
+    init();
+  </script>
+</body>
+</html>
